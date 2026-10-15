@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pimpim · tira a tamaño real</title>
+<style>
+/* Hoja A4 apaisada con cuatro tiras de 2 × 6 pulgadas (50,8 × 152,4 mm): tres con 3 fotos y el wordmark a 30, 36 y 42 mm; una con 4 fotos. Imprimir al 100 %. */
+:root {
+  --ink: #111214;
+  --grey-1: #c9cbcf;
+  --grey-3: #55585e;
+  --photo: #d7d9dc;
+  --paper: #ffffff;
+  --desk: #e9eaec;
+  --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--font); }
+.page { width: 297mm; height: 210mm; margin: 10mm auto; background: var(--paper); padding: 10mm 12mm; display: grid; grid-template-rows: auto 1fr auto; gap: 5mm; box-shadow: 0 1px 4px rgb(0 0 0 / 0.15); }
+@media print { html, body { background: var(--paper); } .page { margin: 0; box-shadow: none; } }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 8mm; }
+.top p { font-size: 8.5pt; line-height: 1.4; margin: 0; max-width: 150mm; }
+.meta { font-family: var(--mono); font-size: 7pt; color: var(--grey-3); }
+.ruler { display: grid; gap: 1mm; justify-items: start; }
+.ruler i { display: block; width: 50mm; height: 3mm; border: 0.25mm solid var(--ink); border-top: 0; background: repeating-linear-gradient(90deg, var(--ink) 0 0.25mm, transparent 0.25mm 10mm); }
+.strips { display: flex; gap: 9mm; justify-content: center; align-items: start; }
+figure { margin: 0; display: grid; gap: 2mm; justify-items: center; }
+figcaption { font-family: var(--mono); font-size: 7pt; color: var(--grey-3); }
+.strip { width: 50.8mm; height: 152.4mm; outline: 0.2mm dashed var(--grey-1); background: var(--paper); padding: 3mm 3mm 0; display: grid; gap: 2.5mm; }
+.s3 { grid-template-rows: repeat(3, 33.6mm) 1fr; }
+.s4 { grid-template-rows: repeat(4, 27mm) 1fr; gap: 2mm; }
+.strip i { background: var(--photo); }
+.strip div { display: grid; place-items: center; }
+.strip img { display: block; }
+.note { font-size: 7.5pt; color: var(--grey-3); margin: 0; }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="top">
+    <div>
+      <p class="meta">pimpim · kit de validación A3.1 · provisional · 16 oct 2026</p>
+      <p><b>Imprime al 100 % («Tamaño real», sin ajustar a la página).</b> Comprueba con una regla que la barra mide 50 mm. Recorta por la línea discontinua y compara las tiras con una real de un evento.</p>
+    </div>
+    <div class="ruler"><span class="meta">50 mm</span><i></i></div>
+  </div>
+  <div class="strips">
+    <figure><div class="strip s3"><i></i><i></i><i></i><div><img src="pimpim-a31-negro.svg" alt="pimpim" style="width:30mm"></div></div><figcaption>3 fotos · logo 30 mm</figcaption></figure>
+    <figure><div class="strip s3"><i></i><i></i><i></i><div><img src="pimpim-a31-negro.svg" alt="pimpim" style="width:36mm"></div></div><figcaption>3 fotos · logo 36 mm</figcaption></figure>
+    <figure><div class="strip s3"><i></i><i></i><i></i><div><img src="pimpim-a31-negro.svg" alt="pimpim" style="width:42mm"></div></div><figcaption>3 fotos · logo 42 mm</figcaption></figure>
+    <figure><div class="strip s4"><i></i><i></i><i></i><i></i><div><img src="pimpim-a31-negro.svg" alt="pimpim" style="width:30mm"></div></div><figcaption>4 fotos · logo 30 mm</figcaption></figure>
+  </div>
+  <p class="note">Formato supuesto: tira estándar de 2 × 6 pulgadas. Hay que confirmarlo con la plantilla real de Pimpim (HERITAGE_AUDIT §17, punto 4). Los rectángulos grises ocupan el lugar de las fotos.</p>
+</section>
+</body>
+</html>

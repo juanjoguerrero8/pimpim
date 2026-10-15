@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pimpim · prueba de cinco segundos</title>
+<style>
+/* Hoja imprimible A4: página 1 para quien dirige la prueba, páginas 2–4 con un estímulo cada una. Imprimir al 100 %. */
+:root {
+  --ink: #111214;
+  --grey-1: #d9dbde;
+  --grey-3: #55585e;
+  --paper: #ffffff;
+  --desk: #e9eaec;
+  --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--font); }
+.page { width: 210mm; height: 297mm; margin: 10mm auto; background: var(--paper); padding: 16mm 16mm; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgb(0 0 0 / 0.15); }
+@media print {
+  html, body { background: var(--paper); }
+  .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+}
+h1 { font-size: 15pt; margin: 0 0 2mm; }
+h2 { font-size: 10.5pt; margin: 5mm 0 2mm; }
+p, li { font-size: 9.5pt; line-height: 1.45; margin: 0; }
+ol, ul { margin: 0; padding-left: 5mm; display: grid; gap: 1.2mm; }
+.warn { border: 0.3mm solid var(--ink); padding: 2.5mm 3mm; margin: 3mm 0; font-size: 9pt; }
+.meta { font-family: var(--mono); font-size: 7.5pt; color: var(--grey-3); }
+table { border-collapse: collapse; width: 100%; margin-top: 2mm; }
+th, td { border: 0.25mm solid var(--grey-1); padding: 0 1.8mm; font-size: 8pt; text-align: left; height: 8.2mm; }
+th { height: 7mm; font-weight: 600; background: #f3f4f5; }
+td.n { width: 8mm; text-align: center; font-family: var(--mono); }
+td.o { width: 27mm; font-family: var(--mono); font-size: 7.5pt; white-space: nowrap; }
+
+.stim { display: grid; place-items: center; }
+.code { position: absolute; right: 10mm; bottom: 8mm; font-family: var(--mono); font-size: 7pt; color: var(--grey-3); }
+.e1 img { width: 160mm; }
+.e2 img { width: 28mm; }
+.e3 .strip { width: 50.8mm; height: 152.4mm; border: 0.2mm solid var(--grey-1); padding: 3mm 3mm 0; display: grid; grid-template-rows: repeat(3, 33.6mm) 1fr; gap: 2.5mm; }
+.e3 .strip i { background: #d7d9dc; }
+.e3 .strip div { display: grid; place-items: center; }
+.e3 .strip img { width: 34mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <p class="meta">pimpim · kit de validación A3.1 · provisional · 16 oct 2026</p>
+  <h1>Prueba de cinco segundos: hoja para quien dirige</h1>
+  <div class="warn"><b>No enseñes esta página a los participantes.</b> Contiene el nombre de la marca y condicionaría la respuesta.</div>
+
+  <h2>Qué se comprueba</h2>
+  <p>Si el wordmark A3.1 se lee como «pimpim» sin ayuda, o si la p con el asta desde el centro del ojo se confunde con otra letra (por ejemplo, la ρ griega).</p>
+
+  <h2>Cómo hacerlo</h2>
+  <ol>
+    <li>Imprime las páginas 2, 3 y 4 al 100 % («Tamaño real», sin ajustar a la página).</li>
+    <li>Busca entre 8 y 10 personas que no conozcan Pimpim. Anota si alguna la conoce.</li>
+    <li>Di solo: «Te voy a enseñar algo durante cinco segundos. Después, escribe lo que has leído».</li>
+    <li>Enseña cada página durante cinco segundos, a la distancia normal de lectura, y retírala. Anota la respuesta antes de pasar a la siguiente.</li>
+    <li>Cambia el orden según la columna «Orden». La respuesta que más cuenta es la del <b>primer</b> estímulo, porque después la persona ya sabe qué palabra esperar.</li>
+    <li>No corrijas ni comentes. Si alguien dice «parece una letra griega» o algo parecido, anótalo en «Notas».</li>
+  </ol>
+
+  <h2>Cómo leer el resultado</h2>
+  <p>Umbral propuesto: si más de una persona escribe algo distinto de «pimpim» en su primer estímulo, hay que revisar el dibujo antes de seguir. Copia el resultado en <span class="meta">docs/brand/BRANDBOOK.md</span> (registro de versiones).</p>
+
+  <h2>Registro</h2>
+  <table>
+    <thead><tr><th>#</th><th>Orden</th><th>E1 grande</th><th>E2 pequeño</th><th>E3 tira</th><th>¿Conoce Pimpim?</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="o">E2 · E3 · E1</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">2</td><td class="o">E3 · E1 · E2</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">3</td><td class="o">E1 · E2 · E3</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">4</td><td class="o">E2 · E3 · E1</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">5</td><td class="o">E3 · E1 · E2</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">6</td><td class="o">E1 · E2 · E3</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">7</td><td class="o">E2 · E3 · E1</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">8</td><td class="o">E3 · E1 · E2</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">9</td><td class="o">E1 · E2 · E3</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="n">10</td><td class="o">E2 · E3 · E1</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page stim e1"><img src="pimpim-a31-negro.svg" alt="Estímulo E1"><span class="code">E1</span></section>
+<section class="page stim e2"><img src="pimpim-a31-negro.svg" alt="Estímulo E2"><span class="code">E2</span></section>
+<section class="page stim e3">
+  <div class="strip"><i></i><i></i><i></i><div><img src="pimpim-a31-negro.svg" alt="Estímulo E3"></div></div>
+  <span class="code">E3</span>
+</section>
+
+</body>
+</html>

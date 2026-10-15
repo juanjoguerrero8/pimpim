@@ -1,0 +1,628 @@
+# Redefinición de marca pimpim
+
+## Propuesta estratégica consolidada, versión 2
+
+**Estado:** Dirección estratégica validada.  
+**Fecha de consolidación:** 2026-08-03.  
+**Posicionamiento comercial:** Premium accesible.  
+**Fase actual:** Fase 0 (auditoría de herencia) aprobada el 2026-09-23; Fase 1 pendiente del material indicado en [`HERITAGE_AUDIT.md`](HERITAGE_AUDIT.md) §17.  
+**Fuente:** Decisiones aportadas y aprobadas expresamente por el usuario.
+
+Este documento es la fuente canónica para cualquier decisión de identidad, diseño, copy, movimiento o aplicación de marca. Sustituye el territorio provisional “Impresión de autor” del borrador v0.1. Cuando entre en conflicto con el diseño actual, referencias externas, propuestas de agentes o conversaciones anteriores, prevalece este documento.
+
+## 1. Estado de la propuesta
+
+La dirección estratégica queda validada.
+
+El objetivo no es crear inmediatamente un logo definitivo, sino establecer una base clara para desarrollar la nueva identidad paso a paso, probar distintas soluciones y evitar decisiones puramente estéticas.
+
+La nueva marca deberá simplificar Pimpim sin eliminar su personalidad ni romper innecesariamente con su historia.
+
+## 2. Decisión principal
+
+La marca será:
+
+### **pimpim**
+
+El nombre se convertirá en el principal activo visual y aparecerá preferentemente en minúsculas.
+
+La palabra **fotomatones** dejará de formar parte obligatoria del logo y funcionará como descriptor secundario cuando sea necesario explicar la actividad:
+
+    pimpim
+    fotomatones
+
+También podrán existir aplicaciones más amplias:
+
+    pimpim
+    experiencias para eventos
+
+Esta segunda fórmula no sustituirá completamente a “fotomatones”, ya que el término sigue siendo útil comercialmente, para búsquedas y para explicar rápidamente el servicio.
+
+## 3. Razón estratégica
+
+Pimpim ya no representa únicamente una cámara o una máquina de fotografías.
+
+Actualmente la oferta incluye:
+
+- Fotomatón.
+- Fotomatón espejo.
+- Videomatón.
+- Plataforma 360.
+- Teléfono de videomensajes.
+- Fondos y escenarios.
+- Neones.
+- Álbumes.
+- Personalización gráfica.
+- Complementos para eventos.
+
+La cámara describe solo una parte de la actividad y utiliza un código visual compartido por gran parte del sector.
+
+El nombre **pimpim**, en cambio, es corto, memorable, rítmico y suficientemente flexible para representar la evolución futura de la empresa.
+
+## 4. Objetivo del rediseño
+
+Crear una identidad:
+
+- Minimalista.
+- Reconocible.
+- Contemporánea.
+- Cercana.
+- Cuidada.
+- Viva.
+- Segura.
+- Flexible.
+- Fácil de aplicar.
+- Preparada para crecer.
+
+La marca debe funcionar tanto en bodas como en fiestas, eventos corporativos y nuevos servicios.
+
+No debe parecer:
+
+- Excesivamente nupcial.
+- Infantil.
+- Genérica.
+- Tecnológica y fría.
+- Una empresa que únicamente alquila una máquina.
+
+## 5. Idea interna de marca
+
+La idea que orientará el diseño será:
+
+> **Pimpim es el momento en que la fiesta se suelta.**
+
+No tiene que convertirse necesariamente en el eslogan público.
+
+Su función es expresar qué aporta Pimpim a un evento:
+
+- Hace que los invitados interactúen.
+- Reduce la vergüenza.
+- Genera momentos espontáneos.
+- Crea recuerdos físicos y digitales.
+- Activa una parte importante de la celebración.
+- Convierte a los invitados en protagonistas.
+
+Pimpim no vende únicamente fotografías. Diseña y gestiona una experiencia dentro del evento.
+
+## 6. Concepto visual
+
+La materia prima del diseño será la repetición natural del nombre:
+
+### **pim — pim**
+
+La identidad deberá aprovechar:
+
+- Su ritmo.
+- Su sonoridad.
+- Su repetición.
+- Su simetría parcial.
+- La presencia duplicada de **p**, **i** y **m**.
+- Su capacidad para funcionar en movimiento.
+
+No se representará este concepto mediante una cámara, tres puntos, ondas, flashes o símbolos demasiado literales.
+
+El ritmo deberá aparecer principalmente en la construcción tipográfica, el espaciado, las composiciones y el movimiento digital.
+
+## 7. El wordmark
+
+El logo principal será un wordmark propio:
+
+### **pimpim**
+
+Debe ser capaz de funcionar sin:
+
+- Cámara.
+- Símbolo adicional.
+- Descriptor.
+- Degradado.
+- Color múltiple.
+- Animación.
+- Fondo especial.
+
+La palabra deberá ser legible, sencilla y reconocible por su construcción.
+
+No bastará con seleccionar una fuente y escribir el nombre. La tipografía elegida servirá como punto de partida para desarrollar un lettering propio.
+
+## 8. Principio de personalización
+
+El wordmark deberá incluir **una única maniobra tipográfica distintiva principal**.
+
+No se intentará personalizar simultáneamente todas las letras.
+
+Las vías iniciales de exploración serán:
+
+### Ruta A, la **p**
+
+Desarrollar una forma propia para la **p** que pueda repetirse y aportar identidad.
+
+Se estudiarán:
+
+- El ojo de la letra.
+- La unión entre asta y curva.
+- Su proporción.
+- Su apertura.
+- El espacio interior.
+- Su relación con la **i**.
+
+### Ruta B, la **m**
+
+Aprovechar que la **m** aparece dos veces y ocupa una parte importante del wordmark.
+
+Se estudiarán:
+
+- Sus hombros.
+- Su anchura.
+- Su ritmo interno.
+- Sus terminales.
+- La relación con la **i** anterior.
+
+### Ruta C, la relación entre ambos **pim**
+
+Crear una respuesta controlada entre la primera y la segunda mitad:
+
+- Espaciado.
+- Desplazamiento.
+- Ligera inclinación.
+- Contraste.
+- Repetición con una pequeña variación.
+- Tensión entre dos bloques.
+
+Cada propuesta deberá defender una sola idea. No se mezclarán todas las intervenciones en un único logo.
+
+## 9. Territorios tipográficos
+
+No queda decidida todavía una tipografía redondeada o geométrica concreta.
+
+Se explorarán tres esqueletos:
+
+### 1. Grotesca cálida
+
+Una sans serif limpia y sólida, pero con pequeños rasgos humanos.
+
+Debe transmitir:
+
+- Cercanía.
+- Confianza.
+- Profesionalidad.
+- Naturalidad.
+
+### 2. Geométrica controlada
+
+Una construcción más ordenada y contemporánea, evitando:
+
+- Círculos excesivamente perfectos.
+- Redondeos infantiles.
+- Sensación de aplicación tecnológica genérica.
+
+### 3. Display sobria
+
+Una tipografía algo más expresiva o editorial, con personalidad suficiente para destacar, pero sin parecer:
+
+- Una marca de moda.
+- Una invitación de boda.
+- Una propuesta excesivamente experimental.
+
+La solución final puede partir de una de estas familias o combinar cualidades de varias.
+
+## 10. Arquitectura inicial del logo
+
+### Firma principal
+
+    pimpim
+
+Será la versión prioritaria.
+
+### Firma con descriptor
+
+    pimpim
+    fotomatones
+
+Para:
+
+- Dossier.
+- Presupuestos.
+- Firmas.
+- Documentos.
+- Aplicaciones donde sea necesario explicar la actividad.
+
+### Firma horizontal
+
+    pimpim · fotomatones
+
+Para espacios bajos o alargados.
+
+### Firma ampliada
+
+    pimpim
+    experiencias para eventos
+
+Para presentaciones institucionales o contextos donde se quiera mostrar la amplitud de la oferta.
+
+No se diseñará todavía un monograma o símbolo independiente.
+
+## 11. Decisiones descartadas o pospuestas
+
+### Cámara
+
+La cámara desaparece del logo principal.
+
+Podrá utilizarse como icono funcional o ilustración secundaria para explicar servicios, pero no como identificador de marca.
+
+### Símbolo de tres puntos
+
+Queda descartado en esta fase por representar una ruptura demasiado grande con la identidad actual.
+
+### Icono compacto
+
+No se diseñará todavía una **p**, **pi**, **pm** o monograma aislado.
+
+La versión compacta deberá surgir naturalmente del wordmark final.
+
+### Sello circular
+
+No se conservará automáticamente.
+
+Podrá evaluarse durante el proceso como recurso secundario o de transición, pero no será una obligación de la nueva identidad.
+
+### Color coral
+
+Se mantiene como posible candidato, pero no como decisión definitiva.
+
+La paleta se resolverá después del wordmark.
+
+## 12. Continuidad con la marca actual
+
+La transición no debe cambiar todos los elementos simultáneamente.
+
+La continuidad inicial podrá mantenerse mediante:
+
+- El nombre Pimpim.
+- Las minúsculas.
+- El azul.
+- El crema.
+- El tono cercano.
+- La presencia constante en los equipos y materiales.
+- Algunas aplicaciones conocidas por los clientes.
+
+La continuidad no dependerá de conservar la cámara.
+
+La identidad actual presenta distintas versiones del nombre, del sello y de la paleta, por lo que el rediseño también deberá unificar un sistema que actualmente no es completamente consistente.
+
+## 13. Dirección cromática provisional
+
+La primera fase de diseño se realizará en:
+
+- Negro.
+- Blanco.
+- Escala de grises.
+
+Después se probará una base continuista:
+
+- Azul tinta o azul profundo.
+- Crema cálido.
+- Blanco.
+
+También se estudiará un azul secundario extraído de la identidad actual.
+
+Los colores de acento se evaluarán posteriormente en aplicaciones reales. Entre los candidatos podrán estar:
+
+- Coral.
+- Naranja rojizo.
+- Amarillo cálido.
+- Verde vivo.
+- Azul eléctrico.
+
+Ninguno queda aprobado por ahora.
+
+El logo deberá seguir siendo reconocible en un único color.
+
+## 14. Minimalismo y personalidad
+
+La firma será minimalista, pero la identidad completa no debe ser fría ni excesivamente contenida.
+
+La personalidad aparecerá mediante cuatro capas:
+
+### Fotografía
+
+- Invitados reales.
+- Gestos espontáneos.
+- Movimiento.
+- Interacción.
+- Momentos entre disparos.
+- Menos fotografías de la máquina aislada.
+- Más evidencia del efecto de Pimpim en el evento.
+
+**Alcance en la web (aprobado por el usuario el 2026-10-15):** la home y la identidad visual de la web no se apoyarán en fotografías reales de eventos. El archivo actual está hecho por el propio fotomatón o con móvil durante los eventos y no tiene la calidad necesaria para la home. Las fotografías reales tendrán un apartado propio de la web dedicado a eventos. Los criterios anteriores siguen orientando ese apartado, futuras sesiones fotográficas y las aplicaciones donde la marca convive con fotografía real, como tiras, álbumes y marcas de agua.
+
+**Implicaciones `Provisional`, pendientes de validar en la Fase 6:**
+
+- La personalidad de la home recae en tipografía, composición, movimiento y lenguaje.
+- Si se necesita imagen en la home, se priorizarán objetos de marca (tiras impresas, álbum, neones, atrezzo) sobre personas, fotografiados con cuidado o generados con un bloque de estilo fijo. No se generarán personas ni escenas que puedan confundirse con clientes o eventos reales de Pimpim.
+- La confianza se construirá con reseñas verificables, precios claros, cifras reales y un acceso visible al apartado de eventos reales.
+
+### Lenguaje
+
+El tono deberá ser:
+
+- Cercano.
+- Directo.
+- Seguro.
+- Natural.
+- Con humor controlado.
+- Sin clichés de boda.
+
+Se revisará el papel de expresiones como:
+
+- Jarana.
+- Sarao.
+- Atrévete.
+- Conecta.
+- Sonríe.
+- Inspírate.
+
+No tienen que desaparecer todas, pero dejarán de dirigir necesariamente el sistema de marca.
+
+También se evitarán expresiones genéricas del sector como:
+
+- Momentos inolvidables.
+- Recuerdos únicos.
+- Diversión asegurada.
+- Haz de tu boda un día especial.
+
+### Composición
+
+El ritmo **pim-pim** podrá aparecer mediante:
+
+- Dos bloques.
+- Repeticiones.
+- Pares de imágenes.
+- Secuencias.
+- Titulares duplicados.
+- Marcos.
+- Cambios de escala.
+- Antes y después.
+
+### Movimiento
+
+La animación podrá desarrollarse en dos tiempos:
+
+1. Primer impulso.
+2. Respuesta.
+3. Aparición completa de **pimpim**.
+
+No será necesaria para que el logo estático funcione.
+
+## 15. Aplicaciones obligatorias
+
+Las propuestas no se evaluarán únicamente sobre un fondo blanco.
+
+Cada opción deberá probarse en:
+
+- Tira fotográfica.
+- Avatar de Instagram.
+- Imagen de perfil de WhatsApp.
+- Favicon.
+- Cabecera web en escritorio.
+- Cabecera web móvil.
+- Presupuesto.
+- Dossier.
+- Firma de correo.
+- Álbum.
+- Caja o embalaje.
+- Frontal del fotomatón.
+- Fotomatón espejo.
+- Plataforma 360.
+- Camiseta.
+- Vehículo.
+- Marca de agua.
+- Apertura de vídeo.
+- Fotografía real de un evento.
+
+## 16. Criterios de evaluación
+
+Cada propuesta se puntuará en:
+
+1. Legibilidad.
+2. Reconocimiento.
+3. Personalidad.
+4. Distinción frente a competidores.
+5. Continuidad con Pimpim.
+6. Escalabilidad.
+7. Funcionamiento monocromático.
+8. Funcionamiento sobre fotografía.
+9. Capacidad para generar un sistema.
+10. Adaptación a futuros servicios.
+11. Facilidad de impresión y producción.
+12. Capacidad para funcionar sin descriptor.
+
+Una propuesta visualmente atractiva podrá descartarse si no resuelve bien estas aplicaciones.
+
+## 17. Proceso de trabajo
+
+### Fase 0, auditoría de herencia
+
+Recopilar y analizar todos los elementos visuales utilizados hasta ahora:
+
+- Logos.
+- Variantes.
+- Colores.
+- Tipografías.
+- Tiras fotográficas.
+- Web.
+- Instagram.
+- Dossier.
+- Presupuestos.
+- Álbumes.
+- Máquinas.
+- Uniformes.
+- Vehículos.
+- Materiales de entrega.
+- Vídeos.
+- Archivos editables disponibles.
+
+Resultado:
+
+- Inventario visual.
+- Inconsistencias.
+- Elementos reconocibles.
+- Activos que merece la pena conservar.
+- Aplicaciones prioritarias.
+
+### Fase 1, exploración tipográfica
+
+Crear entre 20 y 30 estudios en blanco y negro.
+
+Sin:
+
+- Cámara.
+- Símbolos externos.
+- Color.
+- Mockups llamativos.
+- Descriptor protagonista.
+
+### Fase 2, tres conceptos
+
+Seleccionar tres direcciones basadas en decisiones tipográficas concretas.
+
+No serán conceptos abstractos como “moderno”, “elegante” o “divertido”.
+
+Cada propuesta deberá explicar:
+
+- Qué letra o relación modifica.
+- Por qué esa modificación pertenece a Pimpim.
+- Cómo puede trasladarse al sistema visual.
+- Qué aplicaciones resuelve mejor.
+- Qué riesgos presenta.
+
+### Fase 3, pruebas reales
+
+Aplicar los tres conceptos en los formatos prioritarios.
+
+### Fase 4, evaluación y selección
+
+Comparar las opciones con una matriz común y seleccionar una dirección.
+
+### Fase 5, refinamiento
+
+Ajustar:
+
+- Dibujo.
+- Proporciones.
+- Kerning.
+- Pesos.
+- Tamaños mínimos.
+- Versiones.
+- Descriptor.
+
+### Fase 6, sistema visual
+
+Desarrollar:
+
+- Paleta.
+- Tipografía secundaria.
+- Fotografía.
+- Composición.
+- Movimiento.
+- Iconos.
+- Lenguaje.
+- Posible versión compacta.
+
+### Fase 7, implementación
+
+Preparar:
+
+- Archivos maestros.
+- Variantes.
+- Plantillas.
+- Manual de uso.
+- Actualización progresiva de materiales.
+
+## 18. Decisiones ya aprobadas
+
+- **pimpim** será el logo principal.
+- Se utilizarán preferentemente minúsculas.
+- “Fotomatones” será descriptor secundario.
+- La cámara desaparece del logo principal.
+- No se utilizará por ahora el símbolo de tres puntos.
+- El wordmark tendrá una sola maniobra tipográfica distintiva.
+- El diseño comenzará en blanco y negro.
+- No se cerrará todavía la paleta definitiva.
+- No se diseñará todavía un monograma.
+- La identidad será minimalista en la firma y expresiva en sus aplicaciones.
+- El proceso comenzará con una auditoría de la identidad actual.
+- La home de la web no usará fotografías reales de eventos; tendrán un apartado propio (2026-10-15).
+
+## 19. Decisiones todavía abiertas
+
+- Esqueleto tipográfico.
+- Construcción concreta del lettering.
+- Letra o relación que soportará el gesto distintivo.
+- Paleta final.
+- Color de acento.
+- Tipografía secundaria.
+- Estilo fotográfico definitivo del apartado de eventos y de futuras sesiones.
+- Recurso visual de la home sin fotografía real (solo tipografía, objetos de marca o imagen generada).
+- Lenguaje verbal.
+- Versión compacta.
+- Posible sello secundario.
+- Sistema de movimiento.
+- Evolución progresiva o sustitución completa de determinadas aplicaciones.
+
+## 20. Síntesis final
+
+> **La marca es Pimpim. El fotomatón es uno de sus servicios.**
+
+> **El nombre será el principal activo distintivo.**
+
+> **El logo tendrá menos elementos, pero una construcción más propia.**
+
+> **La diversión no se conseguirá llenando el logo de recursos, sino mediante fotografía, lenguaje, composición y movimiento.**
+
+> **Primero resolveremos pimpim. Después construiremos el mundo visual que lo rodea.**
+
+## Apéndice A. Implicaciones para la web
+
+Estas reglas se derivan de la estrategia aprobada y orientan el futuro rediseño digital:
+
+- La cabecera deberá priorizar el wordmark **pimpim**. El descriptor podrá aparecer cuando ayude a explicar la actividad, pero no deberá competir con la marca.
+- “Fotomatones”, los nombres de servicios y las ubicaciones conservarán su valor explicativo y SEO en títulos, contenido, metadatos y páginas específicas.
+- La web mostrará primero el efecto de Pimpim en las personas y después la máquina o la ficha técnica del servicio. Desde el 2026-10-15, la home no usará fotografías reales de eventos (ver §14, Fotografía): ese efecto se expresará mediante lenguaje, composición, movimiento y prueba social, y las fotografías reales vivirán en el apartado de eventos.
+- El ritmo **pim-pim** deberá investigarse como fundamento de composición y movimiento antes de elegir una coreografía visual definitiva.
+- La tira impresa continúa siendo un posible recurso narrativo específico de la landing, pero no es el concepto central de identidad ni está aprobada todavía.
+- No se fijarán colores, tipografías de interfaz o componentes finales antes de avanzar suficientemente en el wordmark.
+- El sitio actual puede seguir operativo durante el proceso. La migración visual será progresiva y conservará las rutas con valor comercial o SEO.
+- Cualquier propuesta generada por Codex, Claude Code o Claude Design deberá respetar las fases, aplicaciones y criterios de evaluación de este documento.
+
+## Apéndice B. Producto digital futuro
+
+La futura galería privada de eventos es una fase de producto independiente. Heredará la identidad aprobada, pero sus decisiones de privacidad, autenticación, almacenamiento, descargas y administración no se resolverán dentro del trabajo de wordmark.
+
+## Registro de versiones
+
+- **v0.1, 2026-08-03:** Primera plataforma operativa. Incluía “Impresión de autor” como territorio provisional.
+- **v2, 2026-08-03:** Estrategia consolidada por el usuario. Define **pimpim** como activo principal, el ritmo **pim-pim** como materia visual y el wordmark como prioridad anterior al sistema.
+- **v2.1, 2026-10-15:** El usuario aprueba que la home no use fotografías reales de eventos y que estas tengan un apartado propio. Implicaciones para la home marcadas como `Provisional` en §14. Se inicia una exploración preliminar de la Ruta C (10 estudios en blanco y negro, [artifact privado](https://claude.ai/artifact/VqC6MCAqUKS8AU84msuKRJ), `Provisional`) antes de disponer del material de [`HERITAGE_AUDIT.md`](HERITAGE_AUDIT.md) §17; no sustituye la Fase 1 completa ni da por cumplidos sus criterios de entrada. El usuario señala el estudio 10, «Repetición exacta» (dos mitades idénticas y el gesto en el movimiento), como esquema preferido para orientar la dirección. Es una preferencia `Provisional`, no una selección de Fase 4.
+- **2026-10-16 (exploración, sin cambio de versión):** Segunda tanda `Provisional` a partir del estudio 10: dos mitades idénticas, una sola maniobra en la **p** (Ruta A: ojo abierto, descendente corto, asta desde el centro del ojo) o en la **m** (Ruta B: hombros desiguales, hombro redondo, salida en la última asta) y la animación de impulso y respuesta. [Artifact privado](https://claude.ai/artifact/BDGVHVcXadYFjkV7ZDcR8n). Así se respeta §7 (el logo funciona sin animación) y §8 (una sola maniobra).
+- **2026-10-16 (exploración, sin cambio de versión):** El usuario elige seguir con dos direcciones separadas, cada una con su único gesto: **A3, p redonda** (el asta nace en el ojo, no por encima) y **B3, m con salida** (curva final en la última asta de la m). Tercera tanda `Provisional` con tres grados de cada una, probados en tira, cabecera móvil, invertido y tamaños pequeños: [artifact privado](https://claude.ai/artifact/Y7CP1nbcuaYHPvx246ZBfY). Ninguna de las dos queda seleccionada.
+- **2026-10-16 (exploración, sin cambio de versión):** El usuario prefiere **A3.1**: dos mitades idénticas, la **p** con el asta naciendo en el centro del ojo y animación de impulso y respuesta. Descarta **B3** (m con salida). A3.1 es la dirección `Provisional` de trabajo, pendiente de las pruebas reales de la Fase 3 y de la evaluación de la Fase 4. Riesgo abierto: que la p se lea como la letra griega rho.
+- **2026-10-16 (exploración, sin cambio de versión):** A3.1 probada en los tres esqueletos, con una prueba visual del riesgo rho ([artifact privado](https://claude.ai/artifact/Cs6HFZMzrxFRmMEzSUR19a), `Provisional`). Lectura visual, sin prueba con personas: dentro de la palabra el riesgo es bajo en los tres esqueletos; aislada, la p se lee como ρ en los tres, sobre todo en la geométrica controlada; la grotesca cálida es la que mejor la protege. Subir el asta al 70 % casi no cambia la lectura aislada. Condición `Provisional` para la futura versión compacta: no usar la p de A3.1 sola como símbolo o favicon. Pendiente: prueba de cinco segundos con 8–10 personas.
+- **2026-10-16 (exploración, sin cambio de versión):** El usuario elige la **grotesca cálida** como esqueleto de trabajo para A3.1. Dirección `Provisional` de trabajo: wordmark **pimpim** en minúsculas, dos mitades idénticas, p con el asta naciendo en el centro del ojo, esqueleto grotesca cálida y animación de impulso y respuesta. Sigue pendiente de las pruebas reales (Fase 3), de la prueba de lectura con personas y del refinado del dibujo (Fase 5). Kit de validación `Provisional` (SVG en negro y en blanco, hoja de prueba de cinco segundos y tira a tamaño real) en [`exploraciones/2026-10-16-a31-kit/`](exploraciones/2026-10-16-a31-kit/LEEME.md).
