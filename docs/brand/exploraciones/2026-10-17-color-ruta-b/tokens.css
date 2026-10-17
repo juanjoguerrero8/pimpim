@@ -19,6 +19,11 @@
   --pp-naranja: #FF6A3D;      /* Sobre noche y en pantalla */
   --pp-naranja-papel: #E8522A;/* Sobre papel claro (crema o blanco) */
 
+  /* Tipografía (elegida el 2026-10-17; SIL OFL; alojar en la web, no desde Google Fonts) */
+  --pp-font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pp-titular-peso: 800;
+  --pp-texto-peso: 400;
+
   /* Luz digital (solo pantalla; en impresión se sustituye por un círculo plano de --pp-azul) */
   --pp-luz:
     radial-gradient(55% 60% at 80% 35%, rgb(47 85 224 / 0.9), transparent 70%),
