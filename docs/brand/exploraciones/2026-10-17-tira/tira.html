@@ -1,0 +1,335 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pimpim · la tira</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: hoja de exploración en la ruta B. Cabecera con la tesis; siete piezas vivas, cada una con demo, idea y riesgo; cierre con las reglas de la metáfora. Todo sale de un objeto: la tira del fotomatón. */
+:root {
+  --noche: #0F1638;
+  --noche-2: #1A2350;
+  --noche-3: #252F66;
+  --azul: #2F55E0;
+  --azul-texto: #8FA2F0;
+  --crema: #FBF7EA;
+  --crema-2: #B9C1DE;
+  --papel: #FFFDF6;
+  --tinta-papel: #4A5577;
+  --naranja: #FF6A3D;
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { margin: 0; background: var(--noche); color: var(--crema); font-family: var(--font); font-size: 1rem; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 80px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 64px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--crema-2); }
+.lede { color: var(--crema-2); max-width: 66ch; font-size: 1.05rem; }
+.status { font-family: var(--mono); font-size: 0.8125rem; border: 1px solid var(--crema-2); padding: 8px 12px; justify-self: start; }
+header.top { display: grid; gap: 16px; }
+.btn { display: inline-flex; align-items: center; gap: .5em; font: inherit; font-weight: 700; padding: .8em 1.3em; border-radius: 999px; border: 0; cursor: pointer; line-height: 1; text-decoration: none; white-space: nowrap; }
+.btn.primary { background: var(--naranja); color: var(--noche); }
+.btn.ghost { background: transparent; color: var(--crema); box-shadow: inset 0 0 0 1.5px var(--crema); }
+.btn.dark { background: var(--noche); color: var(--crema); }
+.btn:focus-visible, button:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+
+.piece { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.stage { background: var(--noche-2); border-radius: 20px; min-height: 360px; position: relative; overflow: hidden; display: grid; place-items: center; padding: 28px; }
+.stage.light { background: #E9E4D3; }
+.notes { display: grid; gap: 10px; align-content: start; padding-top: 6px; }
+.notes .n { font-family: var(--mono); font-size: 0.75rem; color: var(--azul-texto); letter-spacing: .04em; }
+.notes p { color: var(--crema-2); }
+.notes dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; font-size: .875rem; }
+.notes dt { font-family: var(--mono); color: var(--crema-2); font-size: .75rem; padding-top: 2px; }
+.notes dd { margin: 0; color: var(--crema); }
+.ctl { position: absolute; right: 14px; bottom: 12px; font-family: var(--mono); font-size: .75rem; background: transparent; color: var(--crema-2); border: 1px solid var(--noche-3); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.stage.light .ctl { color: var(--tinta-papel); border-color: #cfc8b3; }
+
+/* Ojos */
+.eyes { display: block; overflow: visible; }
+.eyes .look { transition: transform 260ms cubic-bezier(.2,.9,.25,1); }
+.eyes path { transform-box: fill-box; transform-origin: 50% 50%; }
+.eyes.shut path { transform: scaleY(.1); }
+.eyes.blink path { animation: blink 260ms ease-in-out; }
+@keyframes blink { 45% { transform: scaleY(.08); } }
+
+/* 1 · Tiras de servicio */
+.printer { width: 100%; display: grid; gap: 0; justify-items: center; }
+.slot { width: min(100%, 640px); height: 16px; border-radius: 8px; background: #070B1E; box-shadow: inset 0 3px 6px rgb(0 0 0 / .6); position: relative; z-index: 2; }
+.strips { width: min(100%, 640px); display: flex; justify-content: space-around; gap: 10px; margin-top: -8px; overflow: hidden; padding: 8px 4px 16px; }
+.strip { width: 132px; flex: none; background: var(--papel); color: var(--noche); padding: 8px 8px 0; display: grid; grid-template-rows: repeat(3, 76px) auto; gap: 6px; box-shadow: 0 10px 20px rgb(0 0 0 / .35); transform: translateY(-110%); transition: transform 900ms cubic-bezier(.2,.8,.2,1); }
+.printed .strip { transform: translateY(0) rotate(var(--r, 0deg)); }
+.strip:nth-child(2) { transition-delay: 180ms; --r: 1.2deg; }
+.strip:nth-child(3) { transition-delay: 360ms; --r: -1deg; }
+.strip:nth-child(4) { transition-delay: 540ms; --r: .8deg; }
+.strip:nth-child(1) { --r: -1.4deg; }
+.frame { background: var(--noche); display: grid; place-items: center; overflow: hidden; }
+.frame svg { width: 64%; }
+.frame.flash { background: var(--crema); }
+.foot { padding: 8px 2px 10px; display: grid; gap: 4px; text-align: center; }
+.foot b { font-size: .95rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.foot .p { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 500; font-variant-numeric: tabular-nums; border-top: 1px dashed #cfc8b3; padding-top: 5px; }
+.foot .p strong { font-weight: 800; }
+.foot .wm { width: 54px; justify-self: center; color: var(--noche); margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .strip { transition: none; transform: none; } }
+
+/* 2 · Cookies */
+.boothscreen { width: min(100%, 440px); background: #000; border: 10px solid #2a2c30; border-radius: 16px; padding: 26px 22px 22px; display: grid; gap: 14px; justify-items: center; text-align: center; box-shadow: 0 20px 40px rgb(0 0 0 / .4); }
+.boothscreen .eyes { width: 110px; color: var(--crema); }
+.boothscreen h3 { font-size: 1.35rem; font-weight: 800; }
+.boothscreen p { color: var(--crema-2); font-size: .9375rem; max-width: 34ch; }
+.boothscreen .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.boothscreen small { color: #7d86a8; font-size: .75rem; }
+
+/* 3 · Formulario con cuenta atrás */
+.formbox { width: min(100%, 460px); background: var(--noche); border-radius: 18px; padding: 20px; display: grid; gap: 12px; position: relative; overflow: hidden; }
+.formbox label { display: grid; gap: 5px; font-size: .875rem; font-weight: 500; }
+.formbox input, .formbox select { font: inherit; background: var(--noche-2); color: var(--crema); border: 1px solid var(--noche-3); border-radius: 10px; padding: 10px 12px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.overlay { position: absolute; inset: 0; background: rgb(15 22 56 / .94); display: none; place-items: center; text-align: center; }
+.overlay.on { display: grid; }
+.overlay .count { font-weight: 800; font-size: 5rem; line-height: 1; letter-spacing: -.05em; }
+.overlay .eyes { width: 90px; margin: 0 auto 12px; color: var(--crema); }
+.flashlayer { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.flashlayer.on { animation: flash 520ms ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+.receipt { position: absolute; left: 50%; top: 100%; width: 150px; margin-left: -75px; background: var(--papel); color: var(--noche); padding: 10px 10px 12px; display: grid; gap: 6px; text-align: center; box-shadow: 0 10px 24px rgb(0 0 0 / .4); transition: transform 900ms cubic-bezier(.2,.8,.2,1); }
+.receipt.out { transform: translateY(calc(-100% - 40px)) rotate(-2deg); }
+.receipt .frame { height: 60px; }
+.receipt .frame svg { width: 50%; }
+.receipt b { font-size: .9rem; }
+.receipt span { font-size: .75rem; color: var(--tinta-papel); }
+@media (prefers-reduced-motion: reduce) { .receipt { transition: none; } .flashlayer.on { animation: none; } }
+
+/* 4 · Álbum de firmas */
+.album { width: min(100%, 620px); display: grid; grid-template-columns: 1fr 1fr; background: var(--papel); color: var(--noche); border-radius: 6px; box-shadow: 0 16px 30px rgb(0 0 0 / .25); position: relative; }
+.album::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(90deg, rgb(0 0 0 / .12), transparent); }
+.page { padding: 22px 20px; display: grid; gap: 12px; align-content: start; min-height: 260px; }
+.page .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #fff; padding: 5px; width: 120px; transform: rotate(-3deg); box-shadow: 0 3px 8px rgb(0 0 0 / .15); }
+.page .mini i { aspect-ratio: 3/4; background: var(--noche); display: block; }
+.ded { font-size: .95rem; line-height: 1.45; color: var(--noche); }
+.ded em { display: block; font-style: normal; font-size: .8125rem; color: var(--tinta-papel); margin-top: 4px; }
+.scrib { height: 8px; background: repeating-linear-gradient(90deg, #c9c2ad 0 18px, transparent 18px 24px); border-radius: 4px; }
+.page .src { font-family: var(--mono); font-size: .6875rem; color: var(--tinta-papel); }
+
+/* 5 · Foto movida */
+.moved { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.moved .strip { transform: none; filter: blur(2.4px); position: relative; }
+.moved .strip::after { content: ""; position: absolute; inset: 0; transform: translateX(10px); background: inherit; opacity: .35; filter: blur(3px); }
+.moved .strip.sharp { filter: none; }
+.moved .strip.sharp::after { display: none; }
+.moved h3 { font-size: 1.6rem; font-weight: 800; }
+.moved p { color: var(--crema-2); }
+
+/* 6 · Navegación en fotogramas */
+.navdemo { width: 100%; display: grid; grid-template-columns: 1fr 70px; gap: 18px; align-items: center; }
+.fakepage { height: 280px; overflow: auto; border-radius: 14px; background: var(--noche); padding: 18px; display: grid; gap: 80px; scroll-behavior: smooth; }
+.fakepage section { display: grid; gap: 6px; }
+.fakepage section b { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; }
+.fakepage section span { color: var(--crema-2); font-size: .875rem; }
+.sidestrip { background: var(--papel); padding: 5px 5px 8px; display: grid; gap: 4px; box-shadow: 0 8px 16px rgb(0 0 0 / .3); }
+.sidestrip button { all: unset; cursor: pointer; aspect-ratio: 3/4; background: var(--noche); display: grid; place-items: center; font-family: var(--mono); font-size: .625rem; color: var(--crema-2); transition: background 200ms; }
+.sidestrip button[aria-current="true"] { background: var(--azul); color: #fff; }
+.sidestrip button:focus-visible { outline: 3px solid var(--naranja); }
+.sidestrip .wm { width: 44px; color: var(--noche); justify-self: center; margin-top: 2px; }
+
+/* 7 · Microcopy */
+.micro { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mc { background: var(--noche); border-radius: 14px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.mc .k { font-family: var(--mono); font-size: .6875rem; color: var(--crema-2); letter-spacing: .04em; text-transform: uppercase; }
+.mc .before { color: #7d86a8; text-decoration: line-through; font-size: .875rem; }
+.mc .loader { display: flex; gap: 10px; align-items: center; }
+.mc .loader .eyes { width: 46px; color: var(--crema); }
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.box { background: var(--noche-2); border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.box ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--crema-2); }
+.box b { color: var(--crema); }
+footer { color: var(--crema-2); font-size: .875rem; max-width: 80ch; }
+
+@media (max-width: 900px) { .piece, .rules { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .strips { justify-content: flex-start; overflow-x: auto; }
+  .strip { width: 118px; grid-template-rows: repeat(3, 68px) auto; }
+  .album { grid-template-columns: 1fr; } .album::after { display: none; }
+  .micro, .two { grid-template-columns: minmax(0, 1fr); }
+  .navdemo { grid-template-columns: 1fr 56px; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">pimpim · exploración de sistema · 17 oct 2026</span>
+    <h1>Todo sale de la tira.</h1>
+    <p class="lede">Como hace NaN con los disquetes o Helmcode con la terminal, aquí la web habla el idioma del fotomatón: la tira impresa, la cuenta atrás, el flash, el álbum de firmas y «¡otra más!». Y los dos ojos del wordmark son quienes posan. Siete piezas para ver si esto es lo que nos diferencia.</p>
+    <p class="status">Provisional · exploración · no aprobado</p>
+  </header>
+
+  <section class="piece" aria-labelledby="t1">
+    <div class="stage" id="s1"><div class="printer"><div class="slot" aria-hidden="true"></div><div class="strips" id="strips"></div></div><button class="ctl" id="reprint" type="button">Imprimir otra vez</button></div>
+    <div class="notes"><span class="n">01 · Servicios</span><h2 id="t1">Cada servicio es una tira.</h2>
+      <p>Las tarifas salen de una ranura como salen las fotos del fotomatón. En cada fotograma, los ojos posan distinto (mirar, sonreír, cerrar los ojos), como hace la gente de verdad. Al pie, el nombre y los precios impresos.</p>
+      <dl><dt>Sustituye a</dt><dd>Las cuatro tarjetas en fila, lo más genérico del prototipo.</dd><dt>Riesgo</dt><dd>En móvil, cuatro tiras no caben a la vez: se deslizan en horizontal.</dd></dl></div>
+  </section>
+
+  <section class="piece" aria-labelledby="t2">
+    <div class="stage"><div class="boothscreen">
+      <svg class="eyes" id="cookie-eyes" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="currentColor"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="currentColor"/></g></svg>
+      <h3>Antes de posar…</h3>
+      <p>Solo usamos las cookies necesarias para que la web funcione. Nada de seguimiento sin tu permiso.</p>
+      <div class="row"><button class="btn primary" type="button">Vale, ¡foto!</button><button class="btn ghost" type="button">Ver detalles</button></div>
+      <small>Texto de ejemplo: hay que ajustarlo a las cookies reales de la web.</small>
+    </div></div>
+    <div class="notes"><span class="n">02 · Cookies</span><h2 id="t2">El aviso legal, en la pantalla del fotomatón.</h2>
+      <p>Lo que todo el mundo copia, convertido en firma, como el «Do you love cats?» de NaN. Los ojos miran el botón principal.</p>
+      <dl><dt>Ojo</dt><dd>Tiene que ser verdad. La web actual guarda datos de campañas: antes de escribir «nada de seguimiento» hay que revisar qué se guarda y pedir consentimiento si hace falta.</dd></dl></div>
+  </section>
+
+  <section class="piece" aria-labelledby="t3">
+    <div class="stage"><form class="formbox" id="f3" novalidate>
+      <div class="two"><label>Nombre<input value="Lucía" aria-label="Nombre"></label><label>Fecha<input value="13/06/2027" aria-label="Fecha"></label></div>
+      <label>Servicio<select aria-label="Servicio"><option>Fotomatón espejo</option></select></label>
+      <button class="btn primary" type="submit" style="justify-self:start">Pide presupuesto</button>
+      <div class="overlay" id="ov" aria-live="assertive"><div><svg class="eyes" id="ov-eyes" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look" transform="translate(0 -40)"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="currentColor"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="currentColor"/></g></svg><div class="count" id="count">3</div></div></div>
+      <div class="flashlayer" id="fl"></div>
+      <div class="receipt" id="rc"><div class="frame"><svg class="eyes" viewBox="-300 -120 600 240" aria-hidden="true"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="#FBF7EA"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="#FBF7EA"/></svg></div><b>¡Recibido!</b><span>Fotomatón espejo · 13/06/2027</span><span>Te escribimos por WhatsApp</span></div>
+    </form><button class="ctl" id="again3" type="button">Repetir</button></div>
+    <div class="notes"><span class="n">03 · Formulario</span><h2 id="t3">Pedir presupuesto es hacerse una foto.</h2>
+      <p>Al enviar hay cuenta atrás (3, 2, 1) con los ojos mirando a cámara, un flash, y la confirmación sale impresa como una tira con los datos del evento.</p>
+      <dl><dt>Valor</dt><dd>El momento más importante de la web, el envío, es también el más memorable.</dd><dt>Riesgo</dt><dd>No puede retrasar el envío real: la animación va mientras se manda, no antes.</dd></dl></div>
+  </section>
+
+  <section class="piece" aria-labelledby="t4">
+    <div class="stage light"><div class="album">
+      <div class="page"><div class="mini"><i></i><i></i><i></i></div><div class="scrib" style="width:80%"></div><div class="scrib" style="width:60%"></div></div>
+      <div class="page"><p class="ded">«Aquí va una dedicatoria real de una pareja, escaneada de su álbum o tomada de Bodas.net, con permiso.»<em>— Nombre, boda en Alcalá · 2026</em></p><div class="scrib" style="width:70%"></div><span class="src">Fuente: álbum de firmas o Bodas.net · con permiso</span></div>
+    </div></div>
+    <div class="notes"><span class="n">04 · Opiniones</span><h2 id="t4">Las opiniones, en el álbum de firmas.</h2>
+      <p>Cada opinión es una página del álbum: la tira pegada y la dedicatoria al lado. Es lo que los clientes se llevan a casa.</p>
+      <dl><dt>Necesita</dt><dd>Opiniones reales. No se inventa ninguna: hay que pedir permiso a parejas o citar Bodas.net con su enlace.</dd></dl></div>
+  </section>
+
+  <section class="piece" aria-labelledby="t5">
+    <div class="stage"><div class="moved" id="moved">
+      <div class="strip" id="mstrip"><div class="frame"><svg viewBox="-300 -120 600 240" aria-hidden="true"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="#FBF7EA"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="#FBF7EA"/></svg></div><div class="frame"><svg viewBox="-300 -120 600 240" aria-hidden="true"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="#FBF7EA"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="#FBF7EA"/></svg></div><div class="frame"><svg viewBox="-300 -120 600 240" aria-hidden="true"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="#FBF7EA"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="#FBF7EA"/></svg></div><div class="foot"><b>404</b></div></div>
+      <h3>Foto movida.</h3><p>Esta página no existe o se ha movido.</p>
+      <button class="btn primary" type="button" id="retake">Repetir foto</button>
+    </div></div>
+    <div class="notes"><span class="n">05 · Error</span><h2 id="t5">El error 404 es una foto movida.</h2>
+      <p>Cualquiera que haya usado un fotomatón lo entiende al momento. «Repetir foto» devuelve al inicio; aquí enfoca la tira.</p></div>
+  </section>
+
+  <section class="piece" aria-labelledby="t6">
+    <div class="stage"><div class="navdemo">
+      <div class="fakepage" id="fake" tabindex="0" aria-label="Página de ejemplo con cuatro secciones">
+        <section id="fp1"><b>Servicios</b><span>Las tiras con los precios.</span></section>
+        <section id="fp2"><b>Extras</b><span>Photocall, neones, sofá, teléfono.</span></section>
+        <section id="fp3"><b>Opiniones</b><span>El álbum de firmas.</span></section>
+        <section id="fp4"><b>Presupuesto</b><span>La cuenta atrás.</span></section>
+      </div>
+      <nav class="sidestrip" aria-label="Fotogramas de la página"><button data-t="fp1" aria-current="true">1</button><button data-t="fp2">2</button><button data-t="fp3">3</button><button data-t="fp4">4</button><span class="wm"><svg viewBox="0 0 3442 876" aria-label="pimpim" role="img" style="display:block;width:100%;height:auto"><path fill="currentColor" d="M0 876 L114 876 L114 426 L0 426 Z M523 426 L523 381 L521 353 L518 330 L514 310 L509 291 L503 275 L496 259 L488 245 L478 232 L468 221 L456 210 L443 201 L429 193 L413 185 L396 179 L378 174 L358 171 L334 168 L307 166 L262 166 L216 166 L189 168 L166 171 L145 174 L127 179 L110 185 L94 193 L80 201 L67 210 L56 221 L45 232 L36 245 L27 259 L20 275 L14 291 L9 310 L5 330 L2 353 L1 381 L0 426 L1 470 L2 498 L5 521 L9 541 L14 560 L20 576 L27 592 L36 606 L45 619 L56 630 L67 641 L80 650 L94 658 L110 666 L127 672 L145 677 L166 681 L189 683 L216 685 L262 686 L307 685 L334 683 L358 681 L378 677 L396 672 L413 666 L429 658 L443 650 L456 641 L468 630 L478 619 L488 606 L496 592 L503 576 L509 560 L514 541 L518 521 L521 498 L523 470 L523 426 L523 426 Z M409 426 L409 455 L408 473 L406 488 L404 502 L401 514 L398 525 L394 535 L389 544 L384 553 L378 560 L371 567 L364 573 L356 579 L347 583 L338 587 L327 591 L316 593 L303 595 L287 596 L262 597 L236 596 L221 595 L207 593 L196 591 L185 587 L176 583 L167 579 L159 573 L152 567 L145 560 L139 553 L134 544 L129 535 L125 525 L122 514 L119 502 L117 488 L115 473 L114 455 L114 426 L114 396 L115 378 L117 363 L119 349 L122 337 L125 326 L129 316 L134 307 L139 299 L145 291 L152 284 L159 278 L167 272 L176 268 L185 264 L196 260 L207 258 L221 256 L236 255 L262 255 L287 255 L303 256 L316 258 L327 260 L338 264 L347 268 L356 272 L364 278 L371 284 L378 291 L384 299 L389 307 L394 316 L398 326 L401 337 L404 349 L406 363 L408 378 L409 396 L409 426 L409 426 Z M596 676 L710 676 L710 176 L596 176 Z M803 676 L917 676 L917 176 L803 176 Z M1182 676 L1296 676 L1296 447 L1182 447 Z M1561 676 L1675 676 L1675 447 L1561 447 Z M1296 447 L1295 395 L1293 363 L1290 336 L1286 313 L1280 292 L1273 272 L1264 255 L1255 239 L1244 225 L1231 213 L1218 202 L1202 192 L1186 184 L1167 177 L1147 172 L1123 168 L1095 166 L1050 166 L1004 166 L976 168 L953 172 L932 177 L914 184 L897 192 L882 202 L868 213 L856 225 L845 239 L835 255 L827 272 L820 292 L814 313 L809 336 L806 363 L804 395 L803 447 L917 425 L918 400 L920 380 L922 363 L924 348 L928 334 L932 322 L937 310 L942 300 L949 291 L956 283 L964 276 L972 270 L981 265 L992 261 L1004 258 L1017 256 L1034 255 L1065 255 L1082 256 L1096 258 L1107 261 L1118 265 L1127 270 L1136 276 L1144 283 L1151 291 L1157 300 L1162 310 L1167 322 L1172 334 L1175 348 L1178 363 L1180 380 L1181 400 L1182 425 L1182 447 Z M1675 447 L1674 395 L1672 363 L1669 336 L1664 313 L1658 292 L1651 272 L1643 255 L1633 239 L1622 225 L1610 213 L1596 202 L1581 192 L1564 184 L1546 177 L1525 172 L1502 168 L1474 166 L1428 166 L1383 166 L1355 168 L1331 172 L1311 177 L1292 184 L1276 192 L1260 202 L1247 213 L1234 225 L1223 239 L1214 255 L1205 272 L1198 292 L1192 313 L1188 336 L1185 363 L1183 395 L1182 447 L1296 425 L1297 400 L1298 380 L1300 363 L1303 348 L1306 334 L1311 322 L1316 310 L1321 300 L1327 291 L1334 283 L1342 276 L1351 270 L1360 265 L1371 261 L1382 258 L1396 256 L1413 255 L1444 255 L1461 256 L1474 258 L1486 261 L1497 265 L1506 270 L1514 276 L1522 283 L1529 291 L1536 300 L1541 310 L1546 322 L1550 334 L1554 348 L1556 363 L1558 380 L1560 400 L1561 425 L1561 447 Z M1768 876 L1882 876 L1882 426 L1768 426 Z M2291 426 L2290 381 L2289 353 L2286 330 L2282 310 L2277 291 L2271 275 L2264 259 L2255 245 L2246 232 L2235 221 L2223 210 L2211 201 L2196 193 L2181 185 L2164 179 L2146 174 L2125 171 L2102 168 L2074 166 L2029 166 L1984 166 L1956 168 L1933 171 L1913 174 L1894 179 L1877 185 L1862 193 L1848 201 L1835 210 L1823 221 L1813 232 L1803 245 L1795 259 L1788 275 L1782 291 L1776 310 L1773 330 L1770 353 L1768 381 L1768 426 L1768 470 L1770 498 L1773 521 L1776 541 L1782 560 L1788 576 L1795 592 L1803 606 L1813 619 L1823 630 L1835 641 L1848 650 L1862 658 L1877 666 L1894 672 L1913 677 L1933 681 L1956 683 L1984 685 L2029 686 L2074 685 L2102 683 L2125 681 L2146 677 L2164 672 L2181 666 L2196 658 L2211 650 L2223 641 L2235 630 L2246 619 L2255 606 L2264 592 L2271 576 L2277 560 L2282 541 L2286 521 L2289 498 L2290 470 L2291 426 L2291 426 Z M2177 426 L2176 455 L2176 473 L2174 488 L2172 502 L2169 514 L2166 525 L2161 535 L2157 544 L2151 553 L2145 560 L2139 567 L2132 573 L2124 579 L2115 583 L2105 587 L2095 591 L2083 593 L2070 595 L2055 596 L2029 597 L2004 596 L1988 595 L1975 593 L1964 591 L1953 587 L1944 583 L1935 579 L1927 573 L1920 567 L1913 560 L1907 553 L1902 544 L1897 535 L1893 525 L1889 514 L1887 502 L1884 488 L1883 473 L1882 455 L1882 426 L1882 396 L1883 378 L1884 363 L1887 349 L1889 337 L1893 326 L1897 316 L1902 307 L1907 299 L1913 291 L1920 284 L1927 278 L1935 272 L1944 268 L1953 264 L1964 260 L1975 258 L1988 256 L2004 255 L2029 255 L2055 255 L2070 256 L2083 258 L2095 260 L2105 264 L2115 268 L2124 272 L2132 278 L2139 284 L2145 291 L2151 299 L2157 307 L2161 316 L2166 326 L2169 337 L2172 349 L2174 363 L2176 378 L2176 396 L2177 426 L2177 426 Z M2364 676 L2478 676 L2478 176 L2364 176 Z M2571 676 L2685 676 L2685 176 L2571 176 Z M2950 676 L3064 676 L3064 447 L2950 447 Z M3328 676 L3442 676 L3442 447 L3328 447 Z M3064 447 L3063 395 L3061 363 L3058 336 L3053 313 L3047 292 L3040 272 L3032 255 L3022 239 L3011 225 L2999 213 L2985 202 L2970 192 L2953 184 L2935 177 L2914 172 L2891 168 L2863 166 L2817 166 L2772 166 L2744 168 L2720 172 L2700 177 L2681 184 L2665 192 L2649 202 L2636 213 L2623 225 L2612 239 L2603 255 L2594 272 L2587 292 L2581 313 L2577 336 L2574 363 L2572 395 L2571 447 L2685 425 L2686 400 L2687 380 L2689 363 L2692 348 L2695 334 L2700 322 L2705 310 L2710 300 L2716 291 L2723 283 L2731 276 L2740 270 L2749 265 L2760 261 L2771 258 L2785 256 L2802 255 L2833 255 L2850 256 L2863 258 L2875 261 L2886 265 L2895 270 L2903 276 L2911 283 L2918 291 L2925 300 L2930 310 L2935 322 L2939 334 L2943 348 L2945 363 L2947 380 L2949 400 L2950 425 L2950 447 Z M3442 447 L3442 395 L3440 363 L3436 336 L3432 313 L3426 292 L3419 272 L3411 255 L3401 239 L3390 225 L3377 213 L3364 202 L3349 192 L3332 184 L3313 177 L3293 172 L3270 168 L3242 166 L3196 166 L3150 166 L3122 168 L3099 172 L3078 177 L3060 184 L3043 192 L3028 202 L3014 213 L3002 225 L2991 239 L2981 255 L2973 272 L2966 292 L2960 313 L2955 336 L2952 363 L2950 395 L2950 447 L3064 425 L3064 400 L3066 380 L3068 363 L3071 348 L3074 334 L3078 322 L3083 310 L3089 300 L3095 291 L3102 283 L3110 276 L3118 270 L3128 265 L3138 261 L3150 258 L3163 256 L3181 255 L3211 255 L3228 256 L3242 258 L3254 261 L3264 265 L3274 270 L3282 276 L3290 283 L3297 291 L3303 300 L3309 310 L3314 322 L3318 334 L3321 348 L3324 363 L3326 380 L3327 400 L3328 425 L3328 447 Z M717 64 L716 35 L714 24 L711 16 L707 10 L701 6 L693 2 L681 1 L653 0 L625 1 L614 2 L606 6 L600 10 L595 16 L592 24 L590 35 L590 64 L590 92 L592 103 L595 111 L600 117 L606 121 L614 125 L625 126 L653 127 L681 126 L693 125 L701 121 L707 117 L711 111 L714 103 L716 92 L717 64 L717 64 Z M2485 64 L2484 35 L2482 24 L2479 16 L2474 10 L2468 6 L2460 2 L2449 1 L2421 0 L2393 1 L2382 2 L2374 6 L2368 10 L2363 16 L2360 24 L2358 35 L2357 64 L2358 92 L2360 103 L2363 111 L2368 117 L2374 121 L2382 125 L2393 126 L2421 127 L2449 126 L2460 125 L2468 121 L2474 117 L2479 111 L2482 103 L2484 92 L2485 64 L2485 64 Z"/></svg></span></nav>
+    </div></div>
+    <div class="notes"><span class="n">06 · Navegación</span><h2 id="t6">La página entera es una tira.</h2>
+      <p>Un indicador lateral con forma de tira: cada fotograma es una sección y se ilumina al pasar por ella. Pulsando un fotograma, saltas a esa parte.</p>
+      <dl><dt>Valor</dt><dd>La estructura de la web, no solo su decoración, sale del objeto de Pimpim. Es lo que Aerox llamaba «firma estructural».</dd><dt>Riesgo</dt><dd>En móvil va mejor como barra fina arriba que como tira lateral.</dd></dl></div>
+  </section>
+
+  <section class="piece" aria-labelledby="t7">
+    <div class="stage"><div class="micro">
+      <div class="mc"><span class="k">Ver más</span><span class="before">Ver más servicios</span><button class="btn ghost" type="button">¡Otra más!</button></div>
+      <div class="mc"><span class="k">Cargando</span><span class="before">Cargando…</span><div class="loader"><svg class="eyes" id="ld" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="currentColor"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="currentColor"/></g></svg><span id="ldt">3…</span></div></div>
+      <div class="mc"><span class="k">Galería</span><span class="before">Ver galería</span><button class="btn ghost" type="button">Ver fotos de eventos</button></div>
+      <div class="mc"><span class="k">WhatsApp</span><span class="before">Abrir WhatsApp</span><button class="btn primary" type="button">Escríbenos por WhatsApp</button></div>
+    </div></div>
+    <div class="notes"><span class="n">07 · Detalles</span><h2 id="t7">Palabras del oficio.</h2>
+      <p>Los pequeños textos también hablan de fotomatón: «¡Otra más!» para ver más, la cuenta atrás mientras carga. Con medida: un guiño por pantalla, como dice la guía de lenguaje.</p></div>
+  </section>
+
+  <section style="display:grid;gap:14px" aria-labelledby="rr">
+    <h2 id="rr">Reglas de la metáfora</h2>
+    <div class="rules">
+      <div class="box"><h3>Sí</h3><ul>
+        <li><b>Un solo objeto:</b> la tira. Todo lo demás (ojos, flash, cuenta atrás, álbum) sale de usarla.</li>
+        <li><b>Detalles del oficio, no decoración:</b> la tira sustituye a las tarjetas, no se suma a ellas.</li>
+        <li><b>Contenido real:</b> precios, servicios y opiniones de verdad, impresos en la tira.</li>
+        <li><b>Movimiento con sentido:</b> imprimir, contar, disparar. Respetando el movimiento reducido.</li>
+      </ul></div>
+      <div class="box"><h3>No</h3><ul>
+        <li>Cámaras, carretes ni flashes dibujados: el brandbook los descarta como símbolo.</li>
+        <li>Una broma en cada esquina: con la tira y los ojos basta.</li>
+        <li>Opiniones inventadas o fotos generadas de personas.</li>
+        <li>Animaciones que retrasen el contenido o el envío del formulario.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer><p>Exploración en la ruta B con Schibsted Grotesk. Inspirada en cómo NaN y Helmcode usan objetos y lenguaje de su público (disquetes, terminal, ventana de Windows), sin copiar ninguno de sus recursos.</p></footer>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NS = "http://www.w3.org/2000/svg";
+  const eyesSvg = (cls, look, fill = "#FBF7EA") => `<svg class="eyes ${cls || ""}" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look" transform="${look || ""}"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z" fill="${fill}"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z" fill="${fill}"/></g></svg>`;
+  // 1 · Tiras
+  const SERV = [["Fotomatón", "350 €", "430 €"], ["Videomatón", "400 €", "475 €"], ["Espejo", "500 €", "575 €"], ["Plataforma 360", "400 €", "475 €"]];
+  const POSES = [["translate(-40 0)", ""], ["translate(40 -10)", ""], ["", "shut"]];
+  const strips = document.getElementById("strips");
+  SERV.forEach(([n, a, b], i) => {
+    const s = document.createElement("div"); s.className = "strip";
+    const poses = [POSES[i % 3], POSES[(i + 1) % 3], POSES[(i + 2) % 3]];
+    s.innerHTML = poses.map(([t, c]) => `<div class="frame">${eyesSvg(c, t)}</div>`).join("") + `<div class="foot"><b>${n}</b><span class="p"><span>2 h</span><strong>${a}</strong></span><span class="p"><span>3 h</span><strong>${b}</strong></span><span class="wm"><svg viewBox="0 0 3442 876" aria-label="pimpim" role="img" style="display:block;width:100%;height:auto"><path fill="currentColor" d="M0 876 L114 876 L114 426 L0 426 Z M523 426 L523 381 L521 353 L518 330 L514 310 L509 291 L503 275 L496 259 L488 245 L478 232 L468 221 L456 210 L443 201 L429 193 L413 185 L396 179 L378 174 L358 171 L334 168 L307 166 L262 166 L216 166 L189 168 L166 171 L145 174 L127 179 L110 185 L94 193 L80 201 L67 210 L56 221 L45 232 L36 245 L27 259 L20 275 L14 291 L9 310 L5 330 L2 353 L1 381 L0 426 L1 470 L2 498 L5 521 L9 541 L14 560 L20 576 L27 592 L36 606 L45 619 L56 630 L67 641 L80 650 L94 658 L110 666 L127 672 L145 677 L166 681 L189 683 L216 685 L262 686 L307 685 L334 683 L358 681 L378 677 L396 672 L413 666 L429 658 L443 650 L456 641 L468 630 L478 619 L488 606 L496 592 L503 576 L509 560 L514 541 L518 521 L521 498 L523 470 L523 426 L523 426 Z M409 426 L409 455 L408 473 L406 488 L404 502 L401 514 L398 525 L394 535 L389 544 L384 553 L378 560 L371 567 L364 573 L356 579 L347 583 L338 587 L327 591 L316 593 L303 595 L287 596 L262 597 L236 596 L221 595 L207 593 L196 591 L185 587 L176 583 L167 579 L159 573 L152 567 L145 560 L139 553 L134 544 L129 535 L125 525 L122 514 L119 502 L117 488 L115 473 L114 455 L114 426 L114 396 L115 378 L117 363 L119 349 L122 337 L125 326 L129 316 L134 307 L139 299 L145 291 L152 284 L159 278 L167 272 L176 268 L185 264 L196 260 L207 258 L221 256 L236 255 L262 255 L287 255 L303 256 L316 258 L327 260 L338 264 L347 268 L356 272 L364 278 L371 284 L378 291 L384 299 L389 307 L394 316 L398 326 L401 337 L404 349 L406 363 L408 378 L409 396 L409 426 L409 426 Z M596 676 L710 676 L710 176 L596 176 Z M803 676 L917 676 L917 176 L803 176 Z M1182 676 L1296 676 L1296 447 L1182 447 Z M1561 676 L1675 676 L1675 447 L1561 447 Z M1296 447 L1295 395 L1293 363 L1290 336 L1286 313 L1280 292 L1273 272 L1264 255 L1255 239 L1244 225 L1231 213 L1218 202 L1202 192 L1186 184 L1167 177 L1147 172 L1123 168 L1095 166 L1050 166 L1004 166 L976 168 L953 172 L932 177 L914 184 L897 192 L882 202 L868 213 L856 225 L845 239 L835 255 L827 272 L820 292 L814 313 L809 336 L806 363 L804 395 L803 447 L917 425 L918 400 L920 380 L922 363 L924 348 L928 334 L932 322 L937 310 L942 300 L949 291 L956 283 L964 276 L972 270 L981 265 L992 261 L1004 258 L1017 256 L1034 255 L1065 255 L1082 256 L1096 258 L1107 261 L1118 265 L1127 270 L1136 276 L1144 283 L1151 291 L1157 300 L1162 310 L1167 322 L1172 334 L1175 348 L1178 363 L1180 380 L1181 400 L1182 425 L1182 447 Z M1675 447 L1674 395 L1672 363 L1669 336 L1664 313 L1658 292 L1651 272 L1643 255 L1633 239 L1622 225 L1610 213 L1596 202 L1581 192 L1564 184 L1546 177 L1525 172 L1502 168 L1474 166 L1428 166 L1383 166 L1355 168 L1331 172 L1311 177 L1292 184 L1276 192 L1260 202 L1247 213 L1234 225 L1223 239 L1214 255 L1205 272 L1198 292 L1192 313 L1188 336 L1185 363 L1183 395 L1182 447 L1296 425 L1297 400 L1298 380 L1300 363 L1303 348 L1306 334 L1311 322 L1316 310 L1321 300 L1327 291 L1334 283 L1342 276 L1351 270 L1360 265 L1371 261 L1382 258 L1396 256 L1413 255 L1444 255 L1461 256 L1474 258 L1486 261 L1497 265 L1506 270 L1514 276 L1522 283 L1529 291 L1536 300 L1541 310 L1546 322 L1550 334 L1554 348 L1556 363 L1558 380 L1560 400 L1561 425 L1561 447 Z M1768 876 L1882 876 L1882 426 L1768 426 Z M2291 426 L2290 381 L2289 353 L2286 330 L2282 310 L2277 291 L2271 275 L2264 259 L2255 245 L2246 232 L2235 221 L2223 210 L2211 201 L2196 193 L2181 185 L2164 179 L2146 174 L2125 171 L2102 168 L2074 166 L2029 166 L1984 166 L1956 168 L1933 171 L1913 174 L1894 179 L1877 185 L1862 193 L1848 201 L1835 210 L1823 221 L1813 232 L1803 245 L1795 259 L1788 275 L1782 291 L1776 310 L1773 330 L1770 353 L1768 381 L1768 426 L1768 470 L1770 498 L1773 521 L1776 541 L1782 560 L1788 576 L1795 592 L1803 606 L1813 619 L1823 630 L1835 641 L1848 650 L1862 658 L1877 666 L1894 672 L1913 677 L1933 681 L1956 683 L1984 685 L2029 686 L2074 685 L2102 683 L2125 681 L2146 677 L2164 672 L2181 666 L2196 658 L2211 650 L2223 641 L2235 630 L2246 619 L2255 606 L2264 592 L2271 576 L2277 560 L2282 541 L2286 521 L2289 498 L2290 470 L2291 426 L2291 426 Z M2177 426 L2176 455 L2176 473 L2174 488 L2172 502 L2169 514 L2166 525 L2161 535 L2157 544 L2151 553 L2145 560 L2139 567 L2132 573 L2124 579 L2115 583 L2105 587 L2095 591 L2083 593 L2070 595 L2055 596 L2029 597 L2004 596 L1988 595 L1975 593 L1964 591 L1953 587 L1944 583 L1935 579 L1927 573 L1920 567 L1913 560 L1907 553 L1902 544 L1897 535 L1893 525 L1889 514 L1887 502 L1884 488 L1883 473 L1882 455 L1882 426 L1882 396 L1883 378 L1884 363 L1887 349 L1889 337 L1893 326 L1897 316 L1902 307 L1907 299 L1913 291 L1920 284 L1927 278 L1935 272 L1944 268 L1953 264 L1964 260 L1975 258 L1988 256 L2004 255 L2029 255 L2055 255 L2070 256 L2083 258 L2095 260 L2105 264 L2115 268 L2124 272 L2132 278 L2139 284 L2145 291 L2151 299 L2157 307 L2161 316 L2166 326 L2169 337 L2172 349 L2174 363 L2176 378 L2176 396 L2177 426 L2177 426 Z M2364 676 L2478 676 L2478 176 L2364 176 Z M2571 676 L2685 676 L2685 176 L2571 176 Z M2950 676 L3064 676 L3064 447 L2950 447 Z M3328 676 L3442 676 L3442 447 L3328 447 Z M3064 447 L3063 395 L3061 363 L3058 336 L3053 313 L3047 292 L3040 272 L3032 255 L3022 239 L3011 225 L2999 213 L2985 202 L2970 192 L2953 184 L2935 177 L2914 172 L2891 168 L2863 166 L2817 166 L2772 166 L2744 168 L2720 172 L2700 177 L2681 184 L2665 192 L2649 202 L2636 213 L2623 225 L2612 239 L2603 255 L2594 272 L2587 292 L2581 313 L2577 336 L2574 363 L2572 395 L2571 447 L2685 425 L2686 400 L2687 380 L2689 363 L2692 348 L2695 334 L2700 322 L2705 310 L2710 300 L2716 291 L2723 283 L2731 276 L2740 270 L2749 265 L2760 261 L2771 258 L2785 256 L2802 255 L2833 255 L2850 256 L2863 258 L2875 261 L2886 265 L2895 270 L2903 276 L2911 283 L2918 291 L2925 300 L2930 310 L2935 322 L2939 334 L2943 348 L2945 363 L2947 380 L2949 400 L2950 425 L2950 447 Z M3442 447 L3442 395 L3440 363 L3436 336 L3432 313 L3426 292 L3419 272 L3411 255 L3401 239 L3390 225 L3377 213 L3364 202 L3349 192 L3332 184 L3313 177 L3293 172 L3270 168 L3242 166 L3196 166 L3150 166 L3122 168 L3099 172 L3078 177 L3060 184 L3043 192 L3028 202 L3014 213 L3002 225 L2991 239 L2981 255 L2973 272 L2966 292 L2960 313 L2955 336 L2952 363 L2950 395 L2950 447 L3064 425 L3064 400 L3066 380 L3068 363 L3071 348 L3074 334 L3078 322 L3083 310 L3089 300 L3095 291 L3102 283 L3110 276 L3118 270 L3128 265 L3138 261 L3150 258 L3163 256 L3181 255 L3211 255 L3228 256 L3242 258 L3254 261 L3264 265 L3274 270 L3282 276 L3290 283 L3297 291 L3303 300 L3309 310 L3314 322 L3318 334 L3321 348 L3324 363 L3326 380 L3327 400 L3328 425 L3328 447 Z M717 64 L716 35 L714 24 L711 16 L707 10 L701 6 L693 2 L681 1 L653 0 L625 1 L614 2 L606 6 L600 10 L595 16 L592 24 L590 35 L590 64 L590 92 L592 103 L595 111 L600 117 L606 121 L614 125 L625 126 L653 127 L681 126 L693 125 L701 121 L707 117 L711 111 L714 103 L716 92 L717 64 L717 64 Z M2485 64 L2484 35 L2482 24 L2479 16 L2474 10 L2468 6 L2460 2 L2449 1 L2421 0 L2393 1 L2382 2 L2374 6 L2368 10 L2363 16 L2360 24 L2358 35 L2357 64 L2358 92 L2360 103 L2363 111 L2368 117 L2374 121 L2382 125 L2393 126 L2421 127 L2449 126 L2460 125 L2468 121 L2474 117 L2479 111 L2482 103 L2484 92 L2485 64 L2485 64 Z"/></svg></span></div>`;
+    strips.appendChild(s);
+  });
+  const s1 = document.getElementById("s1");
+  const print = () => { s1.classList.remove("printed"); void s1.offsetWidth; requestAnimationFrame(() => s1.classList.add("printed")); };
+  document.getElementById("reprint").addEventListener("click", print);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { print(); io.disconnect(); } }), { threshold: .3 });
+  io.observe(s1);
+  setTimeout(() => s1.classList.add("printed"), 1500);
+
+  // 2 · Cookies: los ojos miran al botón principal
+  const ce = document.querySelector("#cookie-eyes .look");
+  if (!reduce) setInterval(() => { ce.setAttribute("transform", ce.getAttribute("transform") ? "" : "translate(-34 30)"); }, 1800);
+
+  // 3 · Formulario
+  const f3 = document.getElementById("f3"), ov = document.getElementById("ov"), cnt = document.getElementById("count"), fl = document.getElementById("fl"), rc = document.getElementById("rc");
+  const run3 = () => {
+    rc.classList.remove("out");
+    if (reduce) { rc.classList.add("out"); return; }
+    ov.classList.add("on"); let n = 3; cnt.textContent = n;
+    const t = setInterval(() => {
+      n--; if (n > 0) { cnt.textContent = n; return; }
+      clearInterval(t); ov.classList.remove("on"); fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on");
+      setTimeout(() => rc.classList.add("out"), 250);
+    }, 650);
+  };
+  f3.addEventListener("submit", e => { e.preventDefault(); run3(); });
+  document.getElementById("again3").addEventListener("click", run3);
+
+  // 5 · Foto movida
+  const ms = document.getElementById("mstrip");
+  document.getElementById("retake").addEventListener("click", () => { ms.classList.toggle("sharp"); });
+
+  // 6 · Navegación en fotogramas
+  const fake = document.getElementById("fake"), btns = [...document.querySelectorAll(".sidestrip button")];
+  btns.forEach(b => b.addEventListener("click", () => { const el = document.getElementById(b.dataset.t); fake.scrollTo({ top: el.offsetTop - fake.offsetTop - 18, behavior: reduce ? "auto" : "smooth" }); }));
+  fake.addEventListener("scroll", () => {
+    let cur = btns[0];
+    btns.forEach(b => { const el = document.getElementById(b.dataset.t); if (el.offsetTop - fake.offsetTop - fake.scrollTop < 120) cur = b; });
+    btns.forEach(b => b.setAttribute("aria-current", b === cur ? "true" : "false"));
+  });
+
+  // 7 · Cargando con cuenta atrás
+  const ld = document.getElementById("ld"), ldt = document.getElementById("ldt"); let k = 3;
+  setInterval(() => { k = k === 1 ? 3 : k - 1; ldt.textContent = k === 3 ? "3…" : k + "…"; if (k === 1 && !reduce) { ld.classList.remove("blink"); void ld.getBoundingClientRect(); ld.classList.add("blink"); } }, 700);
+})();
+</script>
