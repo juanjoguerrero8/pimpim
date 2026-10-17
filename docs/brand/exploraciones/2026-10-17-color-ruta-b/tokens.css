@@ -1,0 +1,27 @@
+/*
+ * pimpim · ruta de color B, Noche azul
+ * Estado: Provisional (elegida por el usuario el 2026-10-17; pendiente de pruebas
+ * de impresión y de la Fase 4). No usar todavía en la web de producción.
+ * Fuente: docs/brand/BRANDBOOK.md, registro de versiones.
+ */
+:root {
+  /* Base */
+  --pp-noche: #0F1638;        /* Fondo principal */
+  --pp-noche-2: #1A2350;      /* Superficies sobre noche */
+  --pp-crema: #FBF7EA;        /* Wordmark y texto sobre noche; papel */
+  --pp-crema-2: #B9C1DE;      /* Texto secundario sobre noche */
+
+  /* Luz y ecos */
+  --pp-azul: #2F55E0;         /* Luz de ambiente; luz plana en impresión */
+  --pp-azul-texto: #8FA2F0;   /* Ecos del titular sobre noche */
+
+  /* Acento: solo los dos puntos y el botón principal */
+  --pp-naranja: #FF6A3D;      /* Sobre noche y en pantalla */
+  --pp-naranja-papel: #E8522A;/* Sobre papel claro (crema o blanco) */
+
+  /* Luz digital (solo pantalla; en impresión se sustituye por un círculo plano de --pp-azul) */
+  --pp-luz:
+    radial-gradient(55% 60% at 80% 35%, rgb(47 85 224 / 0.9), transparent 70%),
+    radial-gradient(35% 40% at 65% 80%, rgb(255 106 61 / 0.35), transparent 70%),
+    var(--pp-noche);
+}
