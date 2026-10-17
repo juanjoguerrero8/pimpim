@@ -15,7 +15,10 @@
 | `pimpim-a31-pequeno-negro.svg` | Versión para tamaños pequeños (por debajo de unos 48 px de ancho o 13 mm impresos), con un 12 % más de espacio entre letras. |
 | `prueba-5-segundos.html` | Hoja A4 para la prueba de lectura: instrucciones y registro (página 1) y tres estímulos (páginas 2–4). |
 | `tira-tamano-real.html` | Hoja A4 apaisada con cuatro tiras de 2 × 6 pulgadas para recortar y comparar con una tira real. |
-| `generar_svg.py` | Script que genera los tres SVG. Uso: `python -I generar_svg.py <carpeta de salida>`. |
+| `pimpim-dos-puntos-negro.svg` / `pimpim-dos-puntos-blanco.svg` | Los dos puntos de las i, acercados. Recurso para tamaños donde el wordmark no cabe; siempre convive con el wordmark completo. |
+| `favicon.svg`, `favicon.ico`, `favicon-16/32/48/180/512.png` | Favicon con los dos puntos en blanco sobre cuadrado negro redondeado. El de 180 px sirve como icono de acceso directo en iPhone. |
+| `pimpim-apertura.svg` | Animación de apertura en bucle: los dos puntos aparecen y después suben las letras. Se abre en el navegador; respeta el movimiento reducido. |
+| `generar_svg.py` | Script que genera todos los SVG, PNG e ICO. Uso: `python -I generar_svg.py <carpeta de salida>`. Los PNG necesitan Pillow. |
 
 ## Cómo usarlo
 
