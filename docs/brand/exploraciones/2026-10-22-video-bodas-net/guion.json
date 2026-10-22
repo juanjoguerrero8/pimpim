@@ -1,0 +1,50 @@
+{
+  "estado": "Provisional",
+  "intro": [
+    {
+      "id": "saludo",
+      "duracion": 3.6,
+      "titular": "Hola, {nombre}.",
+      "texto": "Aún no nos conocemos y ya hemos preparado esto para ti.",
+      "locucion": "Hola, {nombre}. Aún no nos conocemos y ya hemos preparado esto para ti."
+    },
+    {
+      "id": "fecha",
+      "duracion": 3.0,
+      "antetitulo": "Nos encantaría acompañarte el",
+      "titular": "{fecha}",
+      "locucion": null
+    }
+  ],
+  "base": [
+    {"id": "animacion", "foto": "pimpim-grupo-fiesta.webp", "duracion": 2.8,
+     "texto": "Animamos a tus invitados para que se suelten.",
+     "locucion": "Animamos a tus invitados para que se suelten."},
+    {"id": "atrezzo", "foto": "pimpim-invitados-atrezzo.webp", "duracion": 2.6,
+     "texto": "Atrezzo de sobra para posar.",
+     "locucion": "Con atrezzo de sobra para posar."},
+    {"id": "fotomaton", "foto": "pimpim-fotomaton.webp", "duracion": 2.8,
+     "texto": "El logo de tu boda en cada foto.",
+     "locucion": "Con el logo de tu boda en cada foto."},
+    {"id": "telefono", "foto": "pimpim-telefono-videomensajes.webp", "duracion": 2.8,
+     "texto": "Tus invitados descuelgan y graban su dedicatoria.",
+     "locucion": "Tus invitados descuelgan y graban su dedicatoria."},
+    {"id": "360", "foto": "pimpim-plataforma-360.webp", "duracion": 2.6,
+     "texto": "Y plataforma 360.",
+     "locucion": "Y plataforma tres sesenta."},
+    {"id": "incluido", "foto": null, "duracion": 3.6,
+     "antetitulo": "Siempre incluido",
+     "lista": ["Animación para tus invitados", "Atrezzo variado", "Álbum de fotos y dedicatorias", "USB con todas las fotos y vídeos", "El logo de tu boda en cada foto"],
+     "locucion": "Siempre incluimos animación, atrezzo, álbum de dedicatorias, un USB con todo y el logo de tu boda en cada foto."},
+    {"id": "equipo", "foto": "pimpim-equipo.webp", "duracion": 2.8,
+     "texto": "Somos pimpim. Madrid, Guadalajara y alrededores.",
+     "locucion": "Somos pimpim. Madrid, Guadalajara y alrededores."},
+    {"id": "cierre", "foto": null, "duracion": 4.2, "marca": true,
+     "texto": "Imagina lo que podemos hacer el día de tu boda.",
+     "pie": "Escríbenos por WhatsApp y te mandamos el dossier.",
+     "locucion": "Imagina lo que podemos hacer el día de tu boda. Escríbenos y te mandamos el dossier."}
+  ],
+  "nombres_prueba": ["Cristina", "Ana", "Sara", "Laura", "María"],
+  "fecha_prueba": "2027-06-12",
+  "musica_prompt": "Warm upbeat acoustic pop instrumental for a wedding photo booth promo video, light claps, ukulele and soft piano, joyful but elegant, 100 bpm, no vocals, clean ending, 35 seconds"
+}
