@@ -1,8 +1,17 @@
 # Pimpim Fotomatones - Agent Context
 
+## Canonical Brand Direction
+
+Before brand, copy, visual, motion, or frontend work, read `docs/brand/BRANDBOOK.md`. It is the source of truth for the approved redefinition and supersedes the current website, legacy logo, existing palette, old slogans, visual probes, and earlier agent assumptions when they conflict.
+
+- The primary identity is the lowercase wordmark `pimpim`.
+- `fotomatones` is a secondary descriptor.
+- The camera is removed from the future primary logo.
+- The current phase starts with heritage audit and black-and-white wordmark exploration. Do not prematurely lock color, a monogram, or the website design system.
+
 ## Project
 
-This repository contains the public website for Pimpim Fotomatones, a Madrid-based photo booth business for weddings and events.
+This repository contains the public website for Pimpim Fotomatones, a photo booth business for weddings and events in Madrid, Guadalajara, and nearby municipalities.
 
 The current site is a static Cloudflare Pages-ready website:
 
@@ -17,35 +26,37 @@ Primary business goal: convert visitors into qualified budget requests through a
 
 Use the dossier `C:\Users\jjguerrero\Downloads\Pimpim2026.pdf` as the source of truth for core content.
 
-- Brand spelling: `Pimpim Fotomatones`.
-- Positioning: "Lo fácil nunca fue lo divertido" and "Madrileños que crean momentos".
+- Business name: `Pimpim Fotomatones`.
+- Primary identity direction: lowercase `pimpim`; `fotomatones` is a secondary descriptor.
+- Service area: Madrid, Guadalajara, and nearby municipalities.
+- Legacy lines: "Lo facil nunca fue lo divertido" and "Madrilenos que crean momentos". They are source material, not approved final positioning or homepage copy.
 - Phone/WhatsApp: `+34 684 768 462`.
 - Instagram: `@pimpimfotomatones`.
 - TikTok: `@pimpim.fotomatones`.
 - Website: `www.pimpimfotomatones.com`.
 - LinkedIn: `Pimpim Fotomatones`.
-- Main services: Fotomatón, Videomatón, Fotomatón Espejo, Plataforma 360.
+- Main services: Fotomaton, Videomaton, Fotomaton Espejo, Plataforma 360.
 - Key inclusions: animation for guests, varied atrezzo, physical album for photos and dedications, USB with all photos/videos, personalized event or wedding logo on each photo.
 - Prices are 2026 prices, without VAT, and may change depending on distance.
 
 ### 2026 Pricing
 
-- Fotomatón: 2h 350€, 3h 430€.
-- Videomatón: 2h 400€, 3h 475€.
-- Fotomatón Espejo: 2h 500€, 3h 575€.
-- Plataforma 360: 2h 400€, 3h 475€.
-- Fotomatón + 360: 2h 700€, 3h 750€, 3h with extra 800€.
-- Fotomatón Espejo + 360: 2h 800€, 3h 850€, 3h with extra 900€.
+- Fotomaton: 2h 350 EUR, 3h 430 EUR.
+- Videomaton: 2h 400 EUR, 3h 475 EUR.
+- Fotomaton Espejo: 2h 500 EUR, 3h 575 EUR.
+- Plataforma 360: 2h 400 EUR, 3h 475 EUR.
+- Fotomaton + 360: 2h 700 EUR, 3h 750 EUR, 3h with extra 800 EUR.
+- Fotomaton Espejo + 360: 2h 800 EUR, 3h 850 EUR, 3h with extra 900 EUR.
 
 ### Extras
 
-- Jardín vertical: 50€.
-- Muro floral: 50€.
-- Estructura floral: 100€.
-- Sofá Chester: 60€.
-- Neones clásicos: 30€.
-- Neones premium XXL: 60€.
-- Teléfono videomensajes: 60€ launch offer for 2026.
+- Jardin vertical: 50 EUR.
+- Muro floral: 50 EUR.
+- Estructura floral: 100 EUR.
+- Sofa Chester: 60 EUR.
+- Neones clasicos: 30 EUR.
+- Neones premium XXL: 60 EUR.
+- Telefono videomensajes: 60 EUR launch offer for 2026.
 - Custom printed backgrounds are quoted by size and require at least 4 weeks' notice.
 
 ## Working Principles
@@ -128,7 +139,7 @@ Use the dossier `C:\Users\jjguerrero\Downloads\Pimpim2026.pdf` as the source of 
 - Prefer real Pimpim event photos and videos for trust-critical sections such as hero, gallery, reviews, and service proof.
   - Generated content is acceptable for decorative backgrounds, abstract event atmosphere, mockups, icons, illustrations, ad concepts, and early prototypes.
 - When generating realistic people, venues, or event scenes, avoid implying they are real Pimpim clients/events unless they actually are.
-- Keep generated assets aligned with the brand: energetic, fun, polished, celebratory, trustworthy, and consistent with the real Madrid-based brand.
+- Keep generated assets aligned with the brand: energetic, fun, polished, celebratory, trustworthy, and consistent with the real Madrid/Guadalajara business context.
   - Optimize generated images/videos before production use and avoid heavy media that hurts mobile performance.
 
 ### WhatsApp, Conversational Sales, and Lead Handling
@@ -159,7 +170,7 @@ Use the dossier `C:\Users\jjguerrero\Downloads\Pimpim2026.pdf` as the source of 
 - https://github.com/Baker-Agency/paid-ads-skills-spain
   - Use as the primary reference for Spanish paid ads strategy.
   - High relevance for Google Ads Search, Meta Ads, targeting by Spanish regions/CCAA, Spanish copy, GDPR/LOPD, and seasonal campaigns.
-- Priority use cases must match the real business context, such as "fotomatón bodas Madrid", "fotomatón espejo", "videomatón boda", "plataforma 360 Madrid", and event/wedding searches.
+- Priority use cases must match the real business context, such as "fotomaton bodas Madrid", "fotomaton bodas Guadalajara", "fotomaton espejo", "videomaton boda", "plataforma 360 Madrid", "plataforma 360 Guadalajara", and event/wedding searches.
 
 - https://github.com/kLOsk/adloop
   - Use once Google Ads and GA4 are active.
@@ -170,7 +181,7 @@ Use the dossier `C:\Users\jjguerrero\Downloads\Pimpim2026.pdf` as the source of 
 
 - https://github.com/mascanho/RustySEO
   - Use for technical SEO, crawl diagnostics, PageSpeed, schema checks, on-page analysis, keyword clustering, topic generation, and reporting.
-- Priority pages to optimize: homepage, fotomatón, videomatón, fotomatón espejo, plataforma 360, bodas, eventos/trabajos, and local landing pages if created.
+- Priority pages to optimize: homepage, fotomaton, videomaton, fotomaton espejo, plataforma 360, bodas, eventos/trabajos, Madrid/Guadalajara pages, and local landing pages if created.
 
 ### Marketing Agents, Content, and CRO
 
@@ -204,7 +215,7 @@ Use the dossier `C:\Users\jjguerrero\Downloads\Pimpim2026.pdf` as the source of 
 1. Improve the static landing page with real visuals, services, tariffs, extras, gallery, WhatsApp CTA, and trust proof.
 2. Add SEO foundations: metadata, local business schema, service-specific sections/pages, image alt text, sitemap, and robots.
 3. Add conversion tracking plan for form submit, WhatsApp click, phone click, and review CTA.
-4. Build campaign-ready landing pages for fotomatón, videomatón, fotomatón espejo, plataforma 360, bodas, and event-specific use cases.
+4. Build campaign-ready landing pages for fotomaton, videomaton, fotomaton espejo, plataforma 360, bodas, Madrid, Guadalajara, and event-specific use cases.
 5. Use Spanish paid ads references to launch small controlled Google/Meta campaigns.
 6. Use RustySEO and AdLoop after launch to audit organic/paid performance.
 
@@ -214,3 +225,18 @@ Use the dossier `C:\Users\jjguerrero\Downloads\Pimpim2026.pdf` as the source of 
 - Preserve static deploy compatibility with Cloudflare Pages unless requirements change.
 - If adding JavaScript, keep it lightweight and progressive.
 - If adding tracking or cookies, include privacy/legal implications before implementation.
+
+## Alcance de lectura y escritura
+
+- Puedes consultar archivos fuera del proyecto activo cuando sean
+  necesarios para la tarea y sus permisos lo permitan. Esa lectura
+  no autoriza modificaciones.
+- Limita las modificaciones al proyecto activo y al alcance
+  solicitado. Modificar otro proyecto requiere autorización
+  explícita y respetar sus propias restricciones.
+- Guarda los temporales en `scratch/` o `.tmp/` del workspace activo,
+  cuando sus reglas lo permitan, o en el directorio temporal del
+  sistema. No dejes archivos de contexto de IA ni temporales en
+  repositorios oficiales.
+- Una mención a un problema de otro proyecto no autoriza a corregirlo.
+  Respeta los límites específicos establecidos en este documento.

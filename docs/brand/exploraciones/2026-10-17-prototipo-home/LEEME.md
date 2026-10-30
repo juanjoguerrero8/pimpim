@@ -2,7 +2,11 @@
 
 **Estado:** `Provisional`. Es un prototipo de exploración y no la web publicada. No sustituye a `index.html` de la raíz, y la carpeta `docs/` no se despliega.
 
-**Ver:** abre `index.html` en el navegador o el [artifact privado](https://claude.ai/artifact/WsHr99a6Y291mAskg3V6Xw).
+**Ver:** abre `index.html` (v2) en el navegador o su [artifact privado](https://claude.ai/artifact/AD3Nohjna2dNcxFyNvuDbf). La primera versión sigue en `index-v1.html` ([artifact v1](https://claude.ai/artifact/WsHr99a6Y291mAskg3V6Xw)).
+
+**v3 (2026-10-18, `index.html`, [artifact](https://claude.ai/artifact/BdE1tnqLb236gdoeFKJjCw)):** intro en la que los puntos de las i se convierten en ojos (una vez por sesión y saltable), ojos vivos en el hero, tiras que se disparan fotograma a fotograma e interruptor de atrezzo mínimo para comparar. La v2 queda en `index-v2.html`.
+
+**v2 (2026-10-17):** sistema de tres elementos, la tira (servicios impresos y opiniones en el álbum), los ojos (logo, hero una vez, formulario) y la cuenta atrás (solo al enviar). Sin luz de fondo animada y con las secciones de extras, inclusiones, pasos, zonas y preguntas limpias, sin metáfora.
 
 ## Qué aplica
 
