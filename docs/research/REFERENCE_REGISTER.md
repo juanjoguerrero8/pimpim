@@ -318,3 +318,29 @@ Portrait, SquadEasy, Cosmos, Buymeacoffee, Little Amps, Monte, Cup of Couple and
 - motion-prompt, huashu-motion and animate install with `npx skills add`. They are agent capabilities, not website dependencies. Read the skill before any installation, install for this project only, and only after a separate decision.
 - The mg-styles-15 route needs Node, Chrome and ffmpeg (Blender for 3D). Keep renders and temporary frames out of the repository.
 - Generated pieces must not imply that synthetic people or venues are real Pimpim clients or events.
+
+## Allo Grok Bot launch film (Bitmap studio)
+
+**Added:** 2026-11-24, shared by the user for how it is made, not for what it advertises.  
+**Source:** [Post by @allophonesystem](https://x.com/allophonesystem/status/2115793573589258279), with the studio's storyboard grid, a selection of final frames by Bitmap (bitmapstudio.com) and a character expression sheet. The studio says it went from idea to live in three days. The video itself was not downloaded or analysed frame by frame.  
+**Status:** `Reference` for the open motion system (`../brand/BRANDBOOK.md` §19) and for future social or ad films.
+
+### Use for
+
+- **Storyboard before animation.** Each column is one beat with its script line on top and its key frames below. One sentence and one visual idea per scene. A home-page storyboard in this format should exist in `../brand/exploraciones/` before any animation code.
+- **Building up from a primitive.** A black dot appears, grows, gains eyes and an accessory, then the full line lands. It matches the brandbook's two-beat motion: first impulse, response, full `pimpim`.
+- **An object replacing a word inside a headline** ("Its own [phone pill] number", "Give your [bot] a phone"). Pimpim equivalent to test: a printed strip or the wordmark taking a word's place, in line with the `pim-pim` composition devices (§14 Composición).
+- **Restraint.** White, black, one accent and a heavy centred sans; a dark ground is kept for the brand close and the call to action. Personality comes from motion, not decoration.
+- **The product in use in a real interface.** A chat whose messages appear one by one up to a quote. Pimpim equivalent: a WhatsApp conversation that ends in a real 2026 price, showing price transparency, speed and the main sales channel at once.
+- **A three-step close:** logo, link to the story, call to action with a large phone number.
+- **Expression with almost nothing.** The character sheet gets emotion from squash and stretch, eye position and a few particles.
+
+### Do not copy
+
+- The mascot. The brandbook places personality in typography, composition, motion and language, without literal symbols (§6, §14). A Pimpim character would be a new decision for the user to approve; the animated protagonist should be the wordmark or the printed strip.
+- Allo's green, the iPhone mockup, the character design, copy or the exact choreography.
+
+### Tools mentioned in the replies
+
+- **ffmpeg** to extract frames (for example at 24 fps), build a contact sheet and measure durations and easing. Needs the video saved locally; keep frames out of the repository.
+- **Remotion** and **Hyperframes** render video (reels, the Bodas.net video, ads), not the website. Remotion has its own licence, to be checked before business use. Hyperframes was not verified. On the website, the same language is built with CSS or light GSAP, honouring `prefers-reduced-motion` and the static Cloudflare Pages constraint.
