@@ -13,7 +13,7 @@
 - Wordmark A3.1 Negra, con los ojos en crema (la preferencia actual del usuario, todavía sin decidir).
 - Ruta de color B · Noche azul, con la luz en movimiento solo en pantalla.
 - Schibsted Grotesk para titulares y texto.
-- Home sin fotos reales: las fotos de eventos tienen su propio apartado.
+- Home sin fotos reales: las fotos de eventos tienen su propio apartado. Regla reabierta el 2026-11-23 tras ver esta v3 (ver BRANDBOOK §14): la v4 probará fotos reales de Pimpim dentro de las tiras.
 - Comportamientos de los dos puntos: parpadeo del logo al llegar al botón de presupuesto, ojos grandes en el hero que siguen al puntero y estado «recibido» del formulario. Respetan el movimiento reducido.
 
 ## Contenido

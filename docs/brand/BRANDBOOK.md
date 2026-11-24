@@ -351,9 +351,16 @@ La personalidad aparecerá mediante cuatro capas:
 - Menos fotografías de la máquina aislada.
 - Más evidencia del efecto de Pimpim en el evento.
 
-**Alcance en la web (aprobado por el usuario el 2026-10-15):** la home y la identidad visual de la web no se apoyarán en fotografías reales de eventos. El archivo actual está hecho por el propio fotomatón o con móvil durante los eventos y no tiene la calidad necesaria para la home. Las fotografías reales tendrán un apartado propio de la web dedicado a eventos. Los criterios anteriores siguen orientando ese apartado, futuras sesiones fotográficas y las aplicaciones donde la marca convive con fotografía real, como tiras, álbumes y marcas de agua.
+**Alcance en la web (`Reabierto` por el usuario el 2026-11-23):** el 2026-10-15 se aprobó que la home no usara fotografías reales de eventos, porque el archivo está hecho por el propio fotomatón o con móvil y no tenía calidad para la home. Tras ver el prototipo v3, el usuario lo considera demasiado artificial y reabre la regla para explorar. Los prototipos pueden usar fotografías reales de Pimpim, en especial dentro de las tiras impresas, donde la calidad de fotomatón es la propia del producto. La decisión final queda pendiente de esas pruebas.
 
-**Implicaciones `Provisional`, pendientes de validar en la Fase 6:**
+Condiciones mientras dure la exploración:
+
+- Solo fotografías reales de eventos de Pimpim, nunca personas generadas en su lugar.
+- Consentimiento de las parejas e invitados reconocibles antes de publicar cualquier foto fuera de un prototipo local.
+- Selección por calidad: buena luz, caras legibles y gesto espontáneo. Una tira floja resta más que no poner foto.
+- El apartado propio de eventos reales se mantiene, decida lo que se decida para la home.
+
+**Implicaciones `Provisional` de la regla anterior, vigentes como alternativa mientras se prueba la fotografía real:**
 
 - La personalidad de la home recae en tipografía, composición, movimiento y lenguaje.
 - Si se necesita imagen en la home, se priorizarán objetos de marca (tiras impresas, álbum, neones, atrezzo) sobre personas, fotografiados con cuidado o generados con un bloque de estilo fijo. No se generarán personas ni escenas que puedan confundirse con clientes o eventos reales de Pimpim.
@@ -569,7 +576,7 @@ Preparar:
 - No se diseñará todavía un monograma.
 - La identidad será minimalista en la firma y expresiva en sus aplicaciones.
 - El proceso comenzará con una auditoría de la identidad actual.
-- La home de la web no usará fotografías reales de eventos; tendrán un apartado propio (2026-10-15).
+- Las fotografías reales de eventos tendrán un apartado propio en la web (2026-10-15). Su uso en la home se reabrió el 2026-11-23 (ver §14 y §19).
 
 ## 19. Decisiones todavía abiertas
 
@@ -580,7 +587,7 @@ Preparar:
 - Color de acento.
 - Tipografía secundaria.
 - Estilo fotográfico definitivo del apartado de eventos y de futuras sesiones.
-- Recurso visual de la home sin fotografía real (solo tipografía, objetos de marca o imagen generada).
+- Recurso visual de la home: fotografía real de Pimpim (por ejemplo, dentro de las tiras impresas) o, como alternativa, solo tipografía y objetos de marca. En exploración desde el 2026-11-23.
 - Lenguaje verbal.
 - Versión compacta.
 - Posible sello secundario.
@@ -605,7 +612,7 @@ Estas reglas se derivan de la estrategia aprobada y orientan el futuro rediseño
 
 - La cabecera deberá priorizar el wordmark **pimpim**. El descriptor podrá aparecer cuando ayude a explicar la actividad, pero no deberá competir con la marca.
 - “Fotomatones”, los nombres de servicios y las ubicaciones conservarán su valor explicativo y SEO en títulos, contenido, metadatos y páginas específicas.
-- La web mostrará primero el efecto de Pimpim en las personas y después la máquina o la ficha técnica del servicio. Desde el 2026-10-15, la home no usará fotografías reales de eventos (ver §14, Fotografía): ese efecto se expresará mediante lenguaje, composición, movimiento y prueba social, y las fotografías reales vivirán en el apartado de eventos.
+- La web mostrará primero el efecto de Pimpim en las personas y después la máquina o la ficha técnica del servicio. El uso de fotografías reales en la home está en exploración desde el 2026-11-23 (ver §14, Fotografía). Mientras tanto, las fotografías reales tienen su apartado de eventos y la home puede probar tanto tiras con fotos reales como la alternativa sin fotografía.
 - El ritmo **pim-pim** deberá investigarse como fundamento de composición y movimiento antes de elegir una coreografía visual definitiva.
 - La tira impresa continúa siendo un posible recurso narrativo específico de la landing, pero no es el concepto central de identidad ni está aprobada todavía.
 - No se fijarán colores, tipografías de interfaz o componentes finales antes de avanzar suficientemente en el wordmark.

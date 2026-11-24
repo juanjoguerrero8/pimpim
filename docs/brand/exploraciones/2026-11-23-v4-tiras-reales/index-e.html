@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!--HEAD-START-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>v4e casi sin animación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Prototipo v2 de la nueva Home de Pimpim Fotomatones con tres elementos de sistema: la tira, los ojos y la cuenta atrás. Exploración provisional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+/* Prototipo de Home v2. Ruta B, Schibsted Grotesk, wordmark A3.1 Negra con ojos en crema.
+   Sistema de tres elementos, cada uno con un trabajo: la tira ordena la información (servicios, opiniones),
+   los ojos reaccionan (logo, hero, formulario), la cuenta atrás marca el envío del presupuesto.
+   Regla: un estímulo por pantalla; información legible sin la metáfora; movimiento solo por acción o una vez. */
+:root {
+  --noche: #0F1638;
+  --noche-2: #1A2350;
+  --noche-3: #252F66;
+  --azul: #2F55E0;
+  --azul-texto: #8FA2F0;
+  --crema: #FBF7EA;
+  --crema-2: #B9C1DE;
+  --papel: #FFFDF6;
+  --texto-crema: #4A5577;
+  --linea-papel: #E4DECB;
+  --naranja: #FF6A3D;
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --s-1: 0.875rem;
+  --s0: 1rem;
+  --s1: 1.25rem;
+  --s2: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --s3: clamp(2.6rem, 1.6rem + 5vw, 5.4rem);
+  --maxw: 1180px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--noche); color: var(--crema); font-family: var(--font); font-size: var(--s0); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: var(--s2); font-weight: 800; }
+h3 { font-size: var(--s1); font-weight: 700; letter-spacing: -0.015em; }
+p { margin: 0; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--crema); color: var(--noche); padding: 10px 14px; border-radius: 8px; z-index: 50; font-weight: 700; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; border-radius: 6px; }
+.proto-bar { background: var(--naranja); color: var(--noche); font-size: 0.8125rem; font-weight: 700; text-align: center; padding: 6px 12px; }
+
+.btn { display: inline-flex; align-items: center; gap: 0.5em; font: inherit; font-weight: 700; text-decoration: none; padding: 0.85em 1.35em; border-radius: 999px; border: 0; cursor: pointer; line-height: 1; transition: transform 160ms cubic-bezier(.2,.9,.25,1), background-color 160ms; white-space: nowrap; }
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--naranja); color: var(--noche); }
+.btn.primary:hover { background: #ff7f58; }
+.btn.ghost { background: transparent; color: var(--crema); box-shadow: inset 0 0 0 1.5px var(--crema); }
+.btn.ghost:hover { background: rgb(251 247 234 / 0.08); }
+.btn.dark { background: var(--noche); color: var(--crema); }
+
+/* Ojos (elemento 2): solo reaccionan */
+.wm { display: block; height: auto; }
+.wm .b, .wm .d1, .wm .d2 { fill: currentColor; }
+.wm .d1, .wm .d2, .eyes path { transform-box: fill-box; transform-origin: 50% 50%; }
+.blink .d1, .blink .d2, .eyes.blink path { animation: blink 280ms ease-in-out; }
+@keyframes blink { 45% { transform: scaleY(0.08); } }
+.eyes { display: block; overflow: visible; }
+.eyes path { fill: currentColor; }
+.eyes .look { transition: transform 260ms cubic-bezier(.2,.9,.25,1); }
+
+/* Cabecera */
+.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--noche); border-bottom: 1px solid var(--noche-3); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+.site-head .brand { display: block; width: 104px; color: var(--crema); }
+.site-head nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: 0.9375rem; }
+.site-head nav a { text-decoration: none; color: var(--crema-2); }
+.site-head nav a:hover { color: var(--crema); }
+.site-head .btn { padding: 0.7em 1.1em; font-size: 0.9375rem; }
+
+/* Hero: tranquilo. Sin fondo animado; los ojos parpadean una vez al cargar. */
+.hero { padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 7vw, 96px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: 32px; align-items: center; }
+.hero h1 { font-size: var(--s3); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; display: grid; }
+.hero h1 span:nth-child(2) { color: var(--azul-texto); }
+.hero .lead { margin-top: 24px; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); color: var(--crema-2); max-width: 46ch; }
+.hero .lead strong { color: var(--crema); font-weight: 700; }
+.hero .ctas { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .eyes { width: min(100%, 260px); justify-self: end; color: var(--crema); }
+
+/* v4b · Hero en negro (DICE): el color sale solo de las fotos con flash. */
+.hero { background: #07080C; padding: clamp(40px, 6vw, 88px) 0; }
+.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(28px, 4vw, 64px); row-gap: 0; align-items: start; }
+.hero .wrap > div:first-child { grid-column: 1; grid-row: 2; }
+.hero .eyes { grid-column: 1; grid-row: 1; width: 84px; justify-self: start; margin-bottom: 28px; }
+.hero h1 span:nth-child(2) { color: var(--crema); }
+.hero .lead { color: #A7A9B4; }
+.hero .btn.primary { background: var(--crema); color: #07080C; }
+.hero .btn.primary:hover { background: #fff; }
+.hero .noche-flash { grid-column: 2; grid-row: 1 / 3; align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.hero .noche-flash img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+@media (max-width: 720px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap .eyes { width: 72px; }
+  .hero .noche-flash { grid-column: 1; grid-row: 3; margin: 36px -16px 0; }
+}
+
+.facts { border-top: 1px solid var(--noche-3); border-bottom: 1px solid var(--noche-3); }
+.facts ul { list-style: none; margin: 0; padding: 18px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.facts li { display: grid; gap: 2px; font-size: var(--s-1); color: var(--crema-2); }
+.facts b { color: var(--crema); font-size: 1.05rem; }
+
+section { padding: clamp(64px, 8vw, 112px) 0; scroll-margin-top: 68px; }
+.sec-head { display: grid; gap: 12px; max-width: 64ch; margin-bottom: 36px; }
+.sec-head .kicker { font-weight: 700; font-size: var(--s-1); color: var(--azul-texto); }
+.sec-head p { color: var(--crema-2); }
+.paper { background: var(--crema); color: var(--noche); }
+.paper .sec-head .kicker { color: var(--azul); }
+.paper .sec-head p { color: var(--texto-crema); }
+
+/* Tira (elemento 1): servicios impresos. Es el único momento de espectáculo de la página. */
+.printer { display: grid; justify-items: center; }
+.slot { width: 100%; height: 14px; border-radius: 8px; background: var(--noche); box-shadow: inset 0 3px 6px rgb(0 0 0 / .55); position: relative; z-index: 2; }
+.strips { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: -7px; overflow: hidden; padding: 7px 6px 22px; }
+.svc { display: grid; gap: 14px; justify-items: center; min-width: 0; }
+.strip { width: min(100%, 168px); background: var(--papel); color: var(--noche); padding: 9px 9px 0; display: grid; grid-template-rows: repeat(3, auto) auto; gap: 7px; box-shadow: 0 12px 24px rgb(15 22 56 / .22); }
+.js .strip { transform: translateY(-112%); transition: transform 950ms cubic-bezier(.2,.8,.2,1); }
+.js .printed .strip { transform: translateY(0) rotate(var(--r, 0deg)); }
+.svc:nth-child(1) .strip { --r: -1.2deg; }
+.svc:nth-child(2) .strip { --r: 1deg; transition-delay: 160ms; }
+.svc:nth-child(3) .strip { --r: -.8deg; transition-delay: 320ms; }
+.svc:nth-child(4) .strip { --r: 1.2deg; transition-delay: 480ms; }
+.frame { aspect-ratio: 4 / 3; background: var(--noche); display: grid; place-items: center; }
+.frame .eyes { width: 58%; color: var(--crema); }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foot { padding: 8px 2px 12px; display: grid; gap: 5px; text-align: center; }
+.foot h3 { font-size: 1.05rem; font-weight: 800; }
+.foot .p { display: flex; justify-content: space-between; font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; border-top: 1px dashed #cfc8b3; padding-top: 6px; }
+.foot .p strong { font-weight: 800; }
+.svc .desc { font-size: 0.9375rem; color: var(--texto-crema); text-align: center; max-width: 24ch; }
+@media (prefers-reduced-motion: reduce) { .js .strip, .js .printed .strip { transition: none; transform: none; } }
+.combos { margin-top: 26px; background: var(--noche); color: var(--crema); border-radius: 16px; padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; align-items: center; }
+.combos p { color: var(--crema-2); font-size: 0.9375rem; }
+.combos table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9375rem; color: inherit; }
+.combos th, .combos td { padding: 8px 6px; border-bottom: 1px solid var(--noche-3); text-align: right; }
+.combos th:first-child, .combos td:first-child { text-align: left; }
+.combos th { font-weight: 500; color: var(--crema-2); font-size: 0.8125rem; }
+.note { margin-top: 14px; font-size: var(--s-1); color: var(--texto-crema); }
+
+/* Secciones limpias, sin metáfora */
+.included { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--noche-3); }
+.inc { padding: 22px 20px 6px 0; display: grid; gap: 8px; align-content: start; }
+.inc p { color: var(--crema-2); font-size: 0.9375rem; }
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.extra { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--noche-3); font-variant-numeric: tabular-nums; }
+.extra span:first-child { font-weight: 500; }
+.extra small { display: block; color: var(--crema-2); font-size: 0.8125rem; font-weight: 400; }
+.extra b { font-weight: 800; white-space: nowrap; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: step; }
+.step { display: grid; gap: 10px; align-content: start; border-top: 2px solid var(--noche); padding-top: 16px; }
+.step::before { counter-increment: step; content: counter(step); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--azul); }
+.step p { color: var(--texto-crema); }
+.zones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: start; }
+.zones .big { display: grid; gap: 4px; font-weight: 800; font-size: clamp(2rem, 1.4rem + 3vw, 3.6rem); letter-spacing: -0.04em; line-height: 1; }
+.zones .big span:nth-child(2) { color: var(--azul-texto); }
+.towns { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 16px 0 0; }
+.towns li { border: 1px solid var(--noche-3); border-radius: 999px; padding: 6px 12px; font-size: 0.875rem; color: var(--crema-2); }
+
+/* Opiniones: la tira pegada en el álbum de firmas (aplicación de la tira, no elemento nuevo) */
+.album-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.album { display: grid; grid-template-columns: 1fr 1fr; background: var(--papel); color: var(--noche); border-radius: 6px; box-shadow: 0 16px 30px rgb(0 0 0 / .3); position: relative; }
+.album::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(90deg, rgb(0 0 0 / .12), transparent); }
+.page { padding: 24px 22px; display: grid; gap: 12px; align-content: start; min-height: 250px; }
+.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #fff; padding: 5px; width: 130px; transform: rotate(-3deg); box-shadow: 0 3px 8px rgb(0 0 0 / .15); }
+.mini i { aspect-ratio: 3 / 4; background: var(--noche); display: grid; place-items: center; }
+.mini .eyes { width: 70%; color: var(--crema); }
+.ded { font-size: 1rem; line-height: 1.5; }
+.ded em { display: block; font-style: normal; font-size: .8125rem; color: var(--texto-crema); margin-top: 6px; }
+.src { font-size: .75rem; color: var(--texto-crema); }
+.events { display: grid; gap: 14px; align-content: start; }
+.events p { color: var(--crema-2); }
+
+/* FAQ */
+.faq { display: grid; max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--linea-papel); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-weight: 700; font-size: 1.05rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 500; font-size: 1.4rem; line-height: 1; transition: transform 200ms; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 18px; color: var(--texto-crema); max-width: 64ch; }
+
+/* Contacto: la cuenta atrás (elemento 3) solo aquí */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.contact .phone { font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; }
+.contact .links { display: grid; gap: 6px; color: var(--crema-2); }
+form { background: var(--noche-2); border-radius: 20px; padding: 24px; display: grid; gap: 14px; position: relative; overflow: hidden; }
+label { display: grid; gap: 6px; font-weight: 500; font-size: 0.9375rem; }
+label small { color: var(--crema-2); font-weight: 400; font-size: 0.8125rem; }
+input, select, textarea { font: inherit; background: var(--noche); color: var(--crema); border: 1px solid var(--noche-3); border-radius: 12px; padding: 12px 14px; }
+input::placeholder, textarea::placeholder { color: #7d86a8; }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.form-foot small { color: var(--crema-2); font-size: 0.8125rem; }
+.countdown { position: absolute; inset: 0; background: rgb(15 22 56 / .95); display: none; place-items: center; text-align: center; }
+.countdown.on { display: grid; }
+.countdown .eyes { width: 96px; margin: 0 auto 10px; color: var(--crema); }
+.countdown .n { font-weight: 800; font-size: 5rem; line-height: 1; letter-spacing: -.05em; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.flash.on { animation: flash 480ms ease-out; }
+@keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+.receipt { display: none; justify-items: center; gap: 14px; text-align: center; padding: 8px 0; }
+form.done > :not(.receipt):not(.flash) { display: none; }
+form.done .receipt { display: grid; }
+.receipt .strip { transform: none; width: 170px; grid-template-rows: auto auto; }
+.js form.done .receipt .strip { animation: printout 900ms cubic-bezier(.2,.8,.2,1); }
+@keyframes printout { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.receipt p { color: var(--crema-2); max-width: 36ch; }
+@media (prefers-reduced-motion: reduce) { .flash.on, .js form.done .receipt .strip { animation: none; } }
+
+footer.site-foot { border-top: 1px solid var(--noche-3); padding: 40px 0 calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--crema-2); font-size: 0.875rem; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+footer .brand { width: 96px; color: var(--crema); }
+footer ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.wa-float { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30; box-shadow: 0 8px 24px rgb(0 0 0 / .35); display: none; }
+
+@media (max-width: 1000px) {
+  .included { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .combos, .zones, .contact, .album-wrap { grid-template-columns: minmax(0, 1fr); }
+  .site-head nav { display: none; }
+  .strips { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+}
+@media (max-width: 720px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .eyes { width: 120px; justify-self: start; order: -1; }
+  .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .included, .steps, .extras { grid-template-columns: minmax(0, 1fr); }
+  .album { grid-template-columns: 1fr; } .album::after { display: none; }
+  .site-head .btn { display: none; }
+  .wa-float { display: inline-flex; }
+  .row2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Intro: los puntos de las i se separan del wordmark y se convierten en ojos. Una vez por sesión, saltable. */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--noche); display: grid; place-items: center; cursor: pointer; }
+.intro[hidden] { display: none; }
+.intro .wm { width: min(70vw, 560px); color: var(--crema); }
+.intro .skip-intro { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); font: inherit; font-size: .875rem; background: transparent; color: var(--crema-2); border: 1px solid var(--noche-3); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.ieye { position: fixed; transform-origin: 0 0; display: block; pointer-events: none; z-index: 101; }
+.ieye b { display: block; width: 100%; height: 100%; background: var(--crema); border-radius: 30%; }
+html.intro-on .hero .eyes { opacity: 0; }
+.proto-bar { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.proto-bar button { font: inherit; font-size: .75rem; font-weight: 700; background: var(--noche); color: var(--crema); border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+/* Atrezzo mínimo en las tiras: variante para comparar */
+.prop { display: none; }
+body.props .prop { display: inline; }
+.frame { position: relative; }
+.frame::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.frame.shot::after { animation: flash 360ms ease-out; }
+.strip .frame .eyes { width: 76%; }
+.eyes .look path { transition: transform 200ms ease; }
+
+/* Impresión lenta: la tira sale a saltos, como una impresora, y una tras otra. */
+.js .strip { transition: transform 1800ms steps(24, end); }
+.svc:nth-child(1) .strip { transition-delay: 0ms; }
+.svc:nth-child(2) .strip { transition-delay: 900ms; }
+.svc:nth-child(3) .strip { transition-delay: 1800ms; }
+.svc:nth-child(4) .strip { transition-delay: 2700ms; }
+.printer > .slot { display: none; }
+.strips { overflow: visible; margin-top: 0; padding: 0; }
+.feed { position: relative; width: 100%; display: grid; justify-items: center; overflow: hidden; padding: 6px 8px 22px; }
+.feed::before { content: ""; position: absolute; top: 0; left: 6%; right: 6%; height: 12px; border-radius: 6px; background: var(--noche); box-shadow: inset 0 3px 6px rgb(0 0 0 / .55); z-index: 2; }
+.print-status { width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: .8125rem; font-weight: 700; color: var(--texto-crema); margin-bottom: 6px; min-height: 1.4em; }
+.print-status .led { width: 8px; height: 8px; border-radius: 50%; background: var(--naranja); }
+.printing .print-status .led { animation: led 600ms steps(2, end) infinite; }
+@keyframes led { 50% { opacity: .2; } }
+.done-print .print-status .led { background: #2BA86B; }
+.eyes .el, .eyes .er { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 160ms ease; }
+.svc .strip { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .printing .print-status .led { animation: none; } }
+
+/* C1-C3: tiras planas, sin sombra ni esquinas, con la impresora de B */
+.strip { box-shadow: none; border-radius: 0; outline: 1.5px solid var(--noche); outline-offset: -1.5px; }
+.foot.mark { padding: 6px 0 9px; text-align: center; }
+.foot.mark span { font-weight: 800; font-size: .8125rem; letter-spacing: -.01em; color: var(--noche); }
+
+.printer { justify-items: stretch; max-width: 760px; margin-inline: auto; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--noche); border-bottom: 1px solid #d9d2bd; margin-bottom: 28px; }
+.tabs button { font: inherit; background: none; border: 0; color: var(--texto-crema); text-align: left; padding: 12px 10px 12px 0; cursor: pointer; display: grid; gap: 2px; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button b { font-weight: 800; font-size: 1rem; color: var(--noche); opacity: .55; }
+.tabs button span { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.tabs button:hover b { opacity: .85; }
+.tabs button[aria-selected="true"] { border-bottom-color: var(--naranja); }
+.tabs button[aria-selected="true"] b { opacity: 1; }
+.tabs button:focus-visible { outline: 2px solid var(--noche); outline-offset: 2px; }
+.strips { grid-template-columns: minmax(0, 1fr); padding: 0; }
+.svc { grid-template-columns: 220px minmax(0, 1fr); gap: clamp(20px, 5vw, 56px); align-items: start; justify-items: stretch; }
+.svc[hidden] { display: none; }
+.svc .feed { padding: 6px 8px 22px; }
+.svc .strip { width: 100%; }
+.js .svc .strip { transition-delay: 0ms !important; }
+.svc .info { padding-top: 18px; display: grid; gap: 10px; justify-items: start; }
+.svc .info h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--noche); letter-spacing: -.02em; }
+.svc .desc { text-align: left; max-width: 32ch; font-size: 1rem; }
+.svc .pr { width: 100%; max-width: 320px; margin: 6px 0 8px; }
+.svc .pr .p { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; font-size: 1.0625rem; padding: 10px 0; border-top: 1px solid #d9d2bd; }
+.svc .pr .p:last-child { border-bottom: 1px solid #d9d2bd; }
+.svc .pr .p strong { font-weight: 800; color: var(--noche); }
+@media (max-width: 1000px) { .strips { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc { grid-template-columns: 132px minmax(0, 1fr); gap: 18px; }
+  .svc .info { padding-top: 6px; }
+  .svc .info .btn { padding-inline: 14px; }
+}
+
+/* E: casi sin animación */
+.js .strip, .js .printed .strip { transition: none !important; transform: none !important; }
+.blink .d1, .blink .d2, .eyes.blink path, .frame.shot::after, .flash.on, .js form.done .receipt .strip, .printing .print-status .led { animation: none !important; }
+.eyes .look, .eyes .look path, .eyes .el, .eyes .er { transition: none !important; }
+#replay-intro { display: none; }
+</style>
+<!--HEAD-END-->
+</head>
+<body>
+<!--BODY-START-->
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="proto-bar"><span>Prototipo v3 · provisional · no es la web publicada · nada se envía</span><button type="button" id="replay-intro">Repetir intro</button><button type="button" id="toggle-props" aria-pressed="false">Atrezzo en las tiras: no</button></div>
+<div class="intro" id="intro" hidden aria-hidden="true"><svg class="wm" viewBox="0 0 3442 876" focusable="false"><path class="b" fill="currentColor" d="M0 876 L114 876 L114 426 L0 426 Z M523 426 L523 381 L521 353 L518 330 L514 310 L509 291 L503 275 L496 259 L488 245 L478 232 L468 221 L456 210 L443 201 L429 193 L413 185 L396 179 L378 174 L358 171 L334 168 L307 166 L262 166 L216 166 L189 168 L166 171 L145 174 L127 179 L110 185 L94 193 L80 201 L67 210 L56 221 L45 232 L36 245 L27 259 L20 275 L14 291 L9 310 L5 330 L2 353 L1 381 L0 426 L1 470 L2 498 L5 521 L9 541 L14 560 L20 576 L27 592 L36 606 L45 619 L56 630 L67 641 L80 650 L94 658 L110 666 L127 672 L145 677 L166 681 L189 683 L216 685 L262 686 L307 685 L334 683 L358 681 L378 677 L396 672 L413 666 L429 658 L443 650 L456 641 L468 630 L478 619 L488 606 L496 592 L503 576 L509 560 L514 541 L518 521 L521 498 L523 470 L523 426 L523 426 Z M409 426 L409 455 L408 473 L406 488 L404 502 L401 514 L398 525 L394 535 L389 544 L384 553 L378 560 L371 567 L364 573 L356 579 L347 583 L338 587 L327 591 L316 593 L303 595 L287 596 L262 597 L236 596 L221 595 L207 593 L196 591 L185 587 L176 583 L167 579 L159 573 L152 567 L145 560 L139 553 L134 544 L129 535 L125 525 L122 514 L119 502 L117 488 L115 473 L114 455 L114 426 L114 396 L115 378 L117 363 L119 349 L122 337 L125 326 L129 316 L134 307 L139 299 L145 291 L152 284 L159 278 L167 272 L176 268 L185 264 L196 260 L207 258 L221 256 L236 255 L262 255 L287 255 L303 256 L316 258 L327 260 L338 264 L347 268 L356 272 L364 278 L371 284 L378 291 L384 299 L389 307 L394 316 L398 326 L401 337 L404 349 L406 363 L408 378 L409 396 L409 426 L409 426 Z M596 676 L710 676 L710 176 L596 176 Z M803 676 L917 676 L917 176 L803 176 Z M1182 676 L1296 676 L1296 447 L1182 447 Z M1561 676 L1675 676 L1675 447 L1561 447 Z M1296 447 L1295 395 L1293 363 L1290 336 L1286 313 L1280 292 L1273 272 L1264 255 L1255 239 L1244 225 L1231 213 L1218 202 L1202 192 L1186 184 L1167 177 L1147 172 L1123 168 L1095 166 L1050 166 L1004 166 L976 168 L953 172 L932 177 L914 184 L897 192 L882 202 L868 213 L856 225 L845 239 L835 255 L827 272 L820 292 L814 313 L809 336 L806 363 L804 395 L803 447 L917 425 L918 400 L920 380 L922 363 L924 348 L928 334 L932 322 L937 310 L942 300 L949 291 L956 283 L964 276 L972 270 L981 265 L992 261 L1004 258 L1017 256 L1034 255 L1065 255 L1082 256 L1096 258 L1107 261 L1118 265 L1127 270 L1136 276 L1144 283 L1151 291 L1157 300 L1162 310 L1167 322 L1172 334 L1175 348 L1178 363 L1180 380 L1181 400 L1182 425 L1182 447 Z M1675 447 L1674 395 L1672 363 L1669 336 L1664 313 L1658 292 L1651 272 L1643 255 L1633 239 L1622 225 L1610 213 L1596 202 L1581 192 L1564 184 L1546 177 L1525 172 L1502 168 L1474 166 L1428 166 L1383 166 L1355 168 L1331 172 L1311 177 L1292 184 L1276 192 L1260 202 L1247 213 L1234 225 L1223 239 L1214 255 L1205 272 L1198 292 L1192 313 L1188 336 L1185 363 L1183 395 L1182 447 L1296 425 L1297 400 L1298 380 L1300 363 L1303 348 L1306 334 L1311 322 L1316 310 L1321 300 L1327 291 L1334 283 L1342 276 L1351 270 L1360 265 L1371 261 L1382 258 L1396 256 L1413 255 L1444 255 L1461 256 L1474 258 L1486 261 L1497 265 L1506 270 L1514 276 L1522 283 L1529 291 L1536 300 L1541 310 L1546 322 L1550 334 L1554 348 L1556 363 L1558 380 L1560 400 L1561 425 L1561 447 Z M1768 876 L1882 876 L1882 426 L1768 426 Z M2291 426 L2290 381 L2289 353 L2286 330 L2282 310 L2277 291 L2271 275 L2264 259 L2255 245 L2246 232 L2235 221 L2223 210 L2211 201 L2196 193 L2181 185 L2164 179 L2146 174 L2125 171 L2102 168 L2074 166 L2029 166 L1984 166 L1956 168 L1933 171 L1913 174 L1894 179 L1877 185 L1862 193 L1848 201 L1835 210 L1823 221 L1813 232 L1803 245 L1795 259 L1788 275 L1782 291 L1776 310 L1773 330 L1770 353 L1768 381 L1768 426 L1768 470 L1770 498 L1773 521 L1776 541 L1782 560 L1788 576 L1795 592 L1803 606 L1813 619 L1823 630 L1835 641 L1848 650 L1862 658 L1877 666 L1894 672 L1913 677 L1933 681 L1956 683 L1984 685 L2029 686 L2074 685 L2102 683 L2125 681 L2146 677 L2164 672 L2181 666 L2196 658 L2211 650 L2223 641 L2235 630 L2246 619 L2255 606 L2264 592 L2271 576 L2277 560 L2282 541 L2286 521 L2289 498 L2290 470 L2291 426 L2291 426 Z M2177 426 L2176 455 L2176 473 L2174 488 L2172 502 L2169 514 L2166 525 L2161 535 L2157 544 L2151 553 L2145 560 L2139 567 L2132 573 L2124 579 L2115 583 L2105 587 L2095 591 L2083 593 L2070 595 L2055 596 L2029 597 L2004 596 L1988 595 L1975 593 L1964 591 L1953 587 L1944 583 L1935 579 L1927 573 L1920 567 L1913 560 L1907 553 L1902 544 L1897 535 L1893 525 L1889 514 L1887 502 L1884 488 L1883 473 L1882 455 L1882 426 L1882 396 L1883 378 L1884 363 L1887 349 L1889 337 L1893 326 L1897 316 L1902 307 L1907 299 L1913 291 L1920 284 L1927 278 L1935 272 L1944 268 L1953 264 L1964 260 L1975 258 L1988 256 L2004 255 L2029 255 L2055 255 L2070 256 L2083 258 L2095 260 L2105 264 L2115 268 L2124 272 L2132 278 L2139 284 L2145 291 L2151 299 L2157 307 L2161 316 L2166 326 L2169 337 L2172 349 L2174 363 L2176 378 L2176 396 L2177 426 L2177 426 Z M2364 676 L2478 676 L2478 176 L2364 176 Z M2571 676 L2685 676 L2685 176 L2571 176 Z M2950 676 L3064 676 L3064 447 L2950 447 Z M3328 676 L3442 676 L3442 447 L3328 447 Z M3064 447 L3063 395 L3061 363 L3058 336 L3053 313 L3047 292 L3040 272 L3032 255 L3022 239 L3011 225 L2999 213 L2985 202 L2970 192 L2953 184 L2935 177 L2914 172 L2891 168 L2863 166 L2817 166 L2772 166 L2744 168 L2720 172 L2700 177 L2681 184 L2665 192 L2649 202 L2636 213 L2623 225 L2612 239 L2603 255 L2594 272 L2587 292 L2581 313 L2577 336 L2574 363 L2572 395 L2571 447 L2685 425 L2686 400 L2687 380 L2689 363 L2692 348 L2695 334 L2700 322 L2705 310 L2710 300 L2716 291 L2723 283 L2731 276 L2740 270 L2749 265 L2760 261 L2771 258 L2785 256 L2802 255 L2833 255 L2850 256 L2863 258 L2875 261 L2886 265 L2895 270 L2903 276 L2911 283 L2918 291 L2925 300 L2930 310 L2935 322 L2939 334 L2943 348 L2945 363 L2947 380 L2949 400 L2950 425 L2950 447 Z M3442 447 L3442 395 L3440 363 L3436 336 L3432 313 L3426 292 L3419 272 L3411 255 L3401 239 L3390 225 L3377 213 L3364 202 L3349 192 L3332 184 L3313 177 L3293 172 L3270 168 L3242 166 L3196 166 L3150 166 L3122 168 L3099 172 L3078 177 L3060 184 L3043 192 L3028 202 L3014 213 L3002 225 L2991 239 L2981 255 L2973 272 L2966 292 L2960 313 L2955 336 L2952 363 L2950 395 L2950 447 L3064 425 L3064 400 L3066 380 L3068 363 L3071 348 L3074 334 L3078 322 L3083 310 L3089 300 L3095 291 L3102 283 L3110 276 L3118 270 L3128 265 L3138 261 L3150 258 L3163 256 L3181 255 L3211 255 L3228 256 L3242 258 L3254 261 L3264 265 L3274 270 L3282 276 L3290 283 L3297 291 L3303 300 L3309 310 L3314 322 L3318 334 L3321 348 L3324 363 L3326 380 L3327 400 L3328 425 L3328 447 Z"/><path class="d1" fill="currentColor" d="M717 64 L716 35 L714 24 L711 16 L707 10 L701 6 L693 2 L681 1 L653 0 L625 1 L614 2 L606 6 L600 10 L595 16 L592 24 L590 35 L590 64 L590 92 L592 103 L595 111 L600 117 L606 121 L614 125 L625 126 L653 127 L681 126 L693 125 L701 121 L707 117 L711 111 L714 103 L716 92 L717 64 L717 64 Z"/><path class="d2" fill="currentColor" d="M2485 64 L2484 35 L2482 24 L2479 16 L2474 10 L2468 6 L2460 2 L2449 1 L2421 0 L2393 1 L2382 2 L2374 6 L2368 10 L2363 16 L2360 24 L2358 35 L2357 64 L2358 92 L2360 103 L2363 111 L2368 117 L2374 121 L2382 125 L2393 126 L2421 127 L2449 126 L2460 125 L2468 121 L2474 117 L2479 111 L2482 103 L2484 92 L2485 64 L2485 64 Z"/></svg><button class="skip-intro" type="button" id="skip-intro">Saltar</button></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="pimpim, inicio"><svg class="wm" viewBox="0 0 3442 876" aria-hidden="true" focusable="false"><path class="b" d="M0 876 L114 876 L114 426 L0 426 Z M523 426 L523 381 L521 353 L518 330 L514 310 L509 291 L503 275 L496 259 L488 245 L478 232 L468 221 L456 210 L443 201 L429 193 L413 185 L396 179 L378 174 L358 171 L334 168 L307 166 L262 166 L216 166 L189 168 L166 171 L145 174 L127 179 L110 185 L94 193 L80 201 L67 210 L56 221 L45 232 L36 245 L27 259 L20 275 L14 291 L9 310 L5 330 L2 353 L1 381 L0 426 L1 470 L2 498 L5 521 L9 541 L14 560 L20 576 L27 592 L36 606 L45 619 L56 630 L67 641 L80 650 L94 658 L110 666 L127 672 L145 677 L166 681 L189 683 L216 685 L262 686 L307 685 L334 683 L358 681 L378 677 L396 672 L413 666 L429 658 L443 650 L456 641 L468 630 L478 619 L488 606 L496 592 L503 576 L509 560 L514 541 L518 521 L521 498 L523 470 L523 426 L523 426 Z M409 426 L409 455 L408 473 L406 488 L404 502 L401 514 L398 525 L394 535 L389 544 L384 553 L378 560 L371 567 L364 573 L356 579 L347 583 L338 587 L327 591 L316 593 L303 595 L287 596 L262 597 L236 596 L221 595 L207 593 L196 591 L185 587 L176 583 L167 579 L159 573 L152 567 L145 560 L139 553 L134 544 L129 535 L125 525 L122 514 L119 502 L117 488 L115 473 L114 455 L114 426 L114 396 L115 378 L117 363 L119 349 L122 337 L125 326 L129 316 L134 307 L139 299 L145 291 L152 284 L159 278 L167 272 L176 268 L185 264 L196 260 L207 258 L221 256 L236 255 L262 255 L287 255 L303 256 L316 258 L327 260 L338 264 L347 268 L356 272 L364 278 L371 284 L378 291 L384 299 L389 307 L394 316 L398 326 L401 337 L404 349 L406 363 L408 378 L409 396 L409 426 L409 426 Z M596 676 L710 676 L710 176 L596 176 Z M803 676 L917 676 L917 176 L803 176 Z M1182 676 L1296 676 L1296 447 L1182 447 Z M1561 676 L1675 676 L1675 447 L1561 447 Z M1296 447 L1295 395 L1293 363 L1290 336 L1286 313 L1280 292 L1273 272 L1264 255 L1255 239 L1244 225 L1231 213 L1218 202 L1202 192 L1186 184 L1167 177 L1147 172 L1123 168 L1095 166 L1050 166 L1004 166 L976 168 L953 172 L932 177 L914 184 L897 192 L882 202 L868 213 L856 225 L845 239 L835 255 L827 272 L820 292 L814 313 L809 336 L806 363 L804 395 L803 447 L917 425 L918 400 L920 380 L922 363 L924 348 L928 334 L932 322 L937 310 L942 300 L949 291 L956 283 L964 276 L972 270 L981 265 L992 261 L1004 258 L1017 256 L1034 255 L1065 255 L1082 256 L1096 258 L1107 261 L1118 265 L1127 270 L1136 276 L1144 283 L1151 291 L1157 300 L1162 310 L1167 322 L1172 334 L1175 348 L1178 363 L1180 380 L1181 400 L1182 425 L1182 447 Z M1675 447 L1674 395 L1672 363 L1669 336 L1664 313 L1658 292 L1651 272 L1643 255 L1633 239 L1622 225 L1610 213 L1596 202 L1581 192 L1564 184 L1546 177 L1525 172 L1502 168 L1474 166 L1428 166 L1383 166 L1355 168 L1331 172 L1311 177 L1292 184 L1276 192 L1260 202 L1247 213 L1234 225 L1223 239 L1214 255 L1205 272 L1198 292 L1192 313 L1188 336 L1185 363 L1183 395 L1182 447 L1296 425 L1297 400 L1298 380 L1300 363 L1303 348 L1306 334 L1311 322 L1316 310 L1321 300 L1327 291 L1334 283 L1342 276 L1351 270 L1360 265 L1371 261 L1382 258 L1396 256 L1413 255 L1444 255 L1461 256 L1474 258 L1486 261 L1497 265 L1506 270 L1514 276 L1522 283 L1529 291 L1536 300 L1541 310 L1546 322 L1550 334 L1554 348 L1556 363 L1558 380 L1560 400 L1561 425 L1561 447 Z M1768 876 L1882 876 L1882 426 L1768 426 Z M2291 426 L2290 381 L2289 353 L2286 330 L2282 310 L2277 291 L2271 275 L2264 259 L2255 245 L2246 232 L2235 221 L2223 210 L2211 201 L2196 193 L2181 185 L2164 179 L2146 174 L2125 171 L2102 168 L2074 166 L2029 166 L1984 166 L1956 168 L1933 171 L1913 174 L1894 179 L1877 185 L1862 193 L1848 201 L1835 210 L1823 221 L1813 232 L1803 245 L1795 259 L1788 275 L1782 291 L1776 310 L1773 330 L1770 353 L1768 381 L1768 426 L1768 470 L1770 498 L1773 521 L1776 541 L1782 560 L1788 576 L1795 592 L1803 606 L1813 619 L1823 630 L1835 641 L1848 650 L1862 658 L1877 666 L1894 672 L1913 677 L1933 681 L1956 683 L1984 685 L2029 686 L2074 685 L2102 683 L2125 681 L2146 677 L2164 672 L2181 666 L2196 658 L2211 650 L2223 641 L2235 630 L2246 619 L2255 606 L2264 592 L2271 576 L2277 560 L2282 541 L2286 521 L2289 498 L2290 470 L2291 426 L2291 426 Z M2177 426 L2176 455 L2176 473 L2174 488 L2172 502 L2169 514 L2166 525 L2161 535 L2157 544 L2151 553 L2145 560 L2139 567 L2132 573 L2124 579 L2115 583 L2105 587 L2095 591 L2083 593 L2070 595 L2055 596 L2029 597 L2004 596 L1988 595 L1975 593 L1964 591 L1953 587 L1944 583 L1935 579 L1927 573 L1920 567 L1913 560 L1907 553 L1902 544 L1897 535 L1893 525 L1889 514 L1887 502 L1884 488 L1883 473 L1882 455 L1882 426 L1882 396 L1883 378 L1884 363 L1887 349 L1889 337 L1893 326 L1897 316 L1902 307 L1907 299 L1913 291 L1920 284 L1927 278 L1935 272 L1944 268 L1953 264 L1964 260 L1975 258 L1988 256 L2004 255 L2029 255 L2055 255 L2070 256 L2083 258 L2095 260 L2105 264 L2115 268 L2124 272 L2132 278 L2139 284 L2145 291 L2151 299 L2157 307 L2161 316 L2166 326 L2169 337 L2172 349 L2174 363 L2176 378 L2176 396 L2177 426 L2177 426 Z M2364 676 L2478 676 L2478 176 L2364 176 Z M2571 676 L2685 676 L2685 176 L2571 176 Z M2950 676 L3064 676 L3064 447 L2950 447 Z M3328 676 L3442 676 L3442 447 L3328 447 Z M3064 447 L3063 395 L3061 363 L3058 336 L3053 313 L3047 292 L3040 272 L3032 255 L3022 239 L3011 225 L2999 213 L2985 202 L2970 192 L2953 184 L2935 177 L2914 172 L2891 168 L2863 166 L2817 166 L2772 166 L2744 168 L2720 172 L2700 177 L2681 184 L2665 192 L2649 202 L2636 213 L2623 225 L2612 239 L2603 255 L2594 272 L2587 292 L2581 313 L2577 336 L2574 363 L2572 395 L2571 447 L2685 425 L2686 400 L2687 380 L2689 363 L2692 348 L2695 334 L2700 322 L2705 310 L2710 300 L2716 291 L2723 283 L2731 276 L2740 270 L2749 265 L2760 261 L2771 258 L2785 256 L2802 255 L2833 255 L2850 256 L2863 258 L2875 261 L2886 265 L2895 270 L2903 276 L2911 283 L2918 291 L2925 300 L2930 310 L2935 322 L2939 334 L2943 348 L2945 363 L2947 380 L2949 400 L2950 425 L2950 447 Z M3442 447 L3442 395 L3440 363 L3436 336 L3432 313 L3426 292 L3419 272 L3411 255 L3401 239 L3390 225 L3377 213 L3364 202 L3349 192 L3332 184 L3313 177 L3293 172 L3270 168 L3242 166 L3196 166 L3150 166 L3122 168 L3099 172 L3078 177 L3060 184 L3043 192 L3028 202 L3014 213 L3002 225 L2991 239 L2981 255 L2973 272 L2966 292 L2960 313 L2955 336 L2952 363 L2950 395 L2950 447 L3064 425 L3064 400 L3066 380 L3068 363 L3071 348 L3074 334 L3078 322 L3083 310 L3089 300 L3095 291 L3102 283 L3110 276 L3118 270 L3128 265 L3138 261 L3150 258 L3163 256 L3181 255 L3211 255 L3228 256 L3242 258 L3254 261 L3264 265 L3274 270 L3282 276 L3290 283 L3297 291 L3303 300 L3309 310 L3314 322 L3318 334 L3321 348 L3324 363 L3326 380 L3327 400 L3328 425 L3328 447 Z"/><path class="d1" d="M717 64 L716 35 L714 24 L711 16 L707 10 L701 6 L693 2 L681 1 L653 0 L625 1 L614 2 L606 6 L600 10 L595 16 L592 24 L590 35 L590 64 L590 92 L592 103 L595 111 L600 117 L606 121 L614 125 L625 126 L653 127 L681 126 L693 125 L701 121 L707 117 L711 111 L714 103 L716 92 L717 64 L717 64 Z"/><path class="d2" d="M2485 64 L2484 35 L2482 24 L2479 16 L2474 10 L2468 6 L2460 2 L2449 1 L2421 0 L2393 1 L2382 2 L2374 6 L2368 10 L2363 16 L2360 24 L2358 35 L2357 64 L2358 92 L2360 103 L2363 111 L2368 117 L2374 121 L2382 125 L2393 126 L2421 127 L2449 126 L2460 125 L2468 121 L2474 117 L2479 111 L2482 103 L2484 92 L2485 64 L2485 64 Z"/></svg></a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#extras">Extras</a></li>
+      <li><a href="#zonas">Zonas</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul></nav>
+    <a class="btn primary" id="head-cta" href="#contacto">Pide presupuesto</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title" style="scroll-margin-top:0">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title"><span>Fotomatón.</span><span>Videomatón.</span><span>Espejo. 360.</span></h1>
+        <p class="lead">Para bodas y eventos en <strong>Madrid, Guadalajara y alrededores</strong>. Montamos, animamos a tus invitados y te llevas todas las fotos. <strong>Desde 350 € sin IVA.</strong></p>
+        <div class="ctas">
+          <a class="btn primary" href="https://wa.me/34684768462?text=Hola%2C%20Pimpim.%20Quiero%20presupuesto." target="_blank" rel="noreferrer">Pide presupuesto por WhatsApp</a>
+          <a class="btn ghost" href="#servicios">Ver precios</a>
+        </div>
+      </div>
+      <svg class="eyes" id="hero-eyes" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z"/></g></svg>
+      <div class="noche-flash" aria-hidden="true"><img src="fotos/s71_2.webp" alt="" width="552" height="366" fetchpriority="high"><img src="fotos/s64_2.webp" alt="" width="552" height="366" fetchpriority="high"><img src="fotos/s72_2.webp" alt="" width="552" height="366" fetchpriority="auto"><img src="fotos/s67_2.webp" alt="" width="552" height="366" fetchpriority="auto"></div>
+    </div>
+  </section>
+
+  <div class="facts" aria-label="Lo esencial">
+    <div class="wrap"><ul>
+      <li><b>Desde 350 €</b>Fotomatón 2 horas, sin IVA</li>
+      <li><b>Álbum y USB</b>Con todas las fotos y vídeos</li>
+      <li><b>Tu logo</b>En cada foto del evento</li>
+      <li><b>Animación</b>Equipo Pimpim con los invitados</li>
+    </ul></div>
+  </div>
+
+  <section class="paper" id="servicios" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Servicios y precios 2026</span><h2 id="svc-title">Elige cómo quieres que se suelte la fiesta.</h2><p>Precios sin IVA; pueden variar según la distancia.</p></div>
+      <div class="printer" id="printer">
+        <div class="print-status" aria-hidden="true"><span class="led"></span><span id="print-msg">Imprimiendo tu tira…</span></div>
+        <div class="tabs" role="tablist" aria-label="Servicios"><button type="button" role="tab" id="t-foto" aria-controls="p-foto" aria-selected="true"><b>Fotomatón</b><span>desde 350 €</span></button><button type="button" role="tab" id="t-video" aria-controls="p-video" aria-selected="false"><b>Videomatón</b><span>desde 400 €</span></button><button type="button" role="tab" id="t-espejo" aria-controls="p-espejo" aria-selected="false"><b>Fotomatón espejo</b><span>desde 500 €</span></button><button type="button" role="tab" id="t-p360" aria-controls="p-p360" aria-selected="false"><b>Plataforma 360</b><span>desde 400 €</span></button></div>
+        <div class="strips">
+          <article class="svc" role="tabpanel" id="p-foto" aria-labelledby="t-foto"><div class="feed"><div class="strip"><div class="frame"><img src="fotos/s12_0.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s12_1.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s12_2.webp" alt="" loading="lazy" width="552" height="366"></div><div class="foot mark"><span>pimpim</span></div></div></div><div class="info"><h3>Fotomatón</h3><p class="desc">Fotos ilimitadas con atrezzo y la plantilla de tu evento.</p><div class="pr"><span class="p"><span>2 horas</span><strong>350 €</strong></span><span class="p"><span>3 horas</span><strong>430 €</strong></span></div><a class="btn primary" href="https://wa.me/34684768462?text=Hola%2C%20Pimpim.%20Quiero%20presupuesto%20de%20Fotomat%C3%B3n." target="_blank" rel="noreferrer">Pide presupuesto</a></div></article>
+          <article class="svc" role="tabpanel" id="p-video" aria-labelledby="t-video"><div class="feed"><div class="strip"><div class="frame"><img src="fotos/s65_0.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s65_1.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s65_2.webp" alt="" loading="lazy" width="552" height="366"></div><div class="foot mark"><span>pimpim</span></div></div></div><div class="info"><h3>Videomatón</h3><p class="desc">Foto y vídeo: videomensajes en HD y making of.</p><div class="pr"><span class="p"><span>2 horas</span><strong>400 €</strong></span><span class="p"><span>3 horas</span><strong>475 €</strong></span></div><a class="btn primary" href="https://wa.me/34684768462?text=Hola%2C%20Pimpim.%20Quiero%20presupuesto%20de%20Videomat%C3%B3n." target="_blank" rel="noreferrer">Pide presupuesto</a></div></article>
+          <article class="svc" role="tabpanel" id="p-espejo" aria-labelledby="t-espejo"><div class="feed"><div class="strip"><div class="frame"><img src="fotos/s63_0.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s63_1.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s63_2.webp" alt="" loading="lazy" width="552" height="366"></div><div class="foot mark"><span>pimpim</span></div></div></div><div class="info"><h3>Fotomatón espejo</h3><p class="desc">Pantalla táctil: los invitados se ven mientras posan.</p><div class="pr"><span class="p"><span>2 horas</span><strong>500 €</strong></span><span class="p"><span>3 horas</span><strong>575 €</strong></span></div><a class="btn primary" href="https://wa.me/34684768462?text=Hola%2C%20Pimpim.%20Quiero%20presupuesto%20de%20Fotomat%C3%B3n%20espejo." target="_blank" rel="noreferrer">Pide presupuesto</a></div></article>
+          <article class="svc" role="tabpanel" id="p-p360" aria-labelledby="t-p360"><div class="feed"><div class="strip"><div class="frame"><img src="fotos/s33_0.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s33_1.webp" alt="" loading="lazy" width="552" height="366"></div><div class="frame"><img src="fotos/s33_2.webp" alt="" loading="lazy" width="552" height="366"></div><div class="foot mark"><span>pimpim</span></div></div></div><div class="info"><h3>Plataforma 360</h3><p class="desc">Vídeos con GoPro al instante, para compartir en el evento.</p><div class="pr"><span class="p"><span>2 horas</span><strong>400 €</strong></span><span class="p"><span>3 horas</span><strong>475 €</strong></span></div><a class="btn primary" href="https://wa.me/34684768462?text=Hola%2C%20Pimpim.%20Quiero%20presupuesto%20de%20Plataforma%20360." target="_blank" rel="noreferrer">Pide presupuesto</a></div></article>
+        </div>
+      </div>
+      <div class="combos">
+        <div><h3>Combinados</h3><p>Fotomatón o espejo junto a la plataforma 360.</p></div>
+        <table>
+          <thead><tr><th scope="col">Pack</th><th scope="col">2 h</th><th scope="col">3 h</th><th scope="col">3 h con extra</th></tr></thead>
+          <tbody>
+            <tr><td>Fotomatón + 360</td><td>700 €</td><td>750 €</td><td>800 €</td></tr>
+            <tr><td>Fotomatón espejo + 360</td><td>800 €</td><td>850 €</td><td>900 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Texto de prototipo: hay que confirmar qué incluye la opción «3 h con extra».</p>
+    </div>
+  </section>
+
+  <section id="incluido" aria-labelledby="inc-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Incluido en fotomatón, videomatón y espejo</span><h2 id="inc-title">Lo que va incluido.</h2><p>La plataforma 360 entrega el contenido en vídeo y no incluye álbum de firmas, salvo combinada con fotomatón o espejo.</p></div>
+      <div class="included">
+        <div class="inc"><h3>Animación</h3><p>Nuestro equipo acompaña a los invitados y mantiene la experiencia activa.</p></div>
+        <div class="inc"><h3>Atrezzo</h3><p>Divertido y variado, para que todo el mundo se anime.</p></div>
+        <div class="inc"><h3>Álbum de firmas</h3><p>Las fotos y las dedicatorias de tus invitados, en papel.</p></div>
+        <div class="inc"><h3>USB</h3><p>Personalizado, con todas las fotos y vídeos del evento.</p></div>
+        <div class="inc"><h3>Tu logo</h3><p>El de la boda o el evento, en cada foto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="extras" aria-labelledby="ext-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Para el photocall</span><h2 id="ext-title">Extras.</h2><p>Se añaden a cualquier servicio. Los fondos personalizados se presupuestan según medida y necesitan al menos 4 semanas.</p></div>
+      <div class="extras">
+        <div class="extra"><span>Jardín vertical</span><b>50 €</b></div>
+        <div class="extra"><span>Muro floral</span><b>50 €</b></div>
+        <div class="extra"><span>Estructura floral</span><b>100 €</b></div>
+        <div class="extra"><span>Sofá Chester</span><b>60 €</b></div>
+        <div class="extra"><span>Neones clásicos</span><b>30 €</b></div>
+        <div class="extra"><span>Neones premium XXL</span><b>60 €</b></div>
+        <div class="extra"><span>Teléfono de videomensajes<small>Oferta de lanzamiento 2026</small></span><b>60 €</b></div>
+        <div class="extra"><span>Fondo personalizado<small>Según medida, 4 semanas de antelación</small></span><b>A medida</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Cómo funciona</span><h2 id="how-title">Tú pones la fecha. Nosotros, todo lo demás.</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Nos escribes</h3><p>Fecha, lugar, servicio y horas. Por WhatsApp o con el formulario.</p></div>
+        <div class="step"><h3>Te mandamos el presupuesto</h3><p>Con el servicio, los extras y el desplazamiento ya calculados.</p></div>
+        <div class="step"><h3>Lo montamos y lo animamos</h3><p>Nos encargamos del montaje, de animar a los invitados y de recogerlo todo al final.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zonas" aria-labelledby="zon-title">
+    <div class="wrap zones">
+      <h2 id="zon-title" class="big"><span>Madrid.</span><span>Guadalajara.</span><span>Alrededores.</span></h2>
+      <div>
+        <p style="color:var(--crema-2)">Trabajamos en Madrid capital, Guadalajara y los municipios del corredor del Henares. Si tu finca está cerca, escríbenos y revisamos desplazamiento y disponibilidad.</p>
+        <ul class="towns"><li>Alcalá de Henares</li><li>Torrejón de Ardoz</li><li>Coslada</li><li>San Fernando de Henares</li><li>Meco</li><li>Mejorada del Campo</li><li>Villalbilla</li><li>Paracuellos del Jarama</li><li>Azuqueca de Henares</li><li>Alovera</li><li>Cabanillas del Campo</li><li>Marchamalo</li><li>Villanueva de la Torre</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones" aria-labelledby="op-title" style="padding-top:0">
+    <div class="wrap album-wrap">
+      <div class="album">
+        <div class="page"><div class="mini" aria-hidden="true"><i><svg class="eyes" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look" transform=""><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z"/></g></svg></i><i><svg class="eyes" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look" transform=""><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z"/></g></svg></i><i><svg class="eyes" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look" transform=""><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z"/></g></svg></i></div><p class="src">La tira de la pareja, pegada en su álbum.</p></div>
+        <div class="page"><p class="ded">«Aquí irá una dedicatoria real de una pareja, tomada de su álbum o de Bodas.net, con su permiso.»<em>— Nombre de la pareja · boda en 2026</em></p><p class="src">Hueco de prototipo: no se publica ninguna opinión inventada.</p></div>
+      </div>
+      <div class="events">
+        <h2 id="op-title">Lo que cuentan las parejas.</h2>
+        <p>Opiniones verificadas de bodas reales en nuestro perfil de Bodas.net, y fotos de eventos donde hemos estado en su propio apartado.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="https://www.bodas.net/animacion/pimpim-fotomatones--e253835/opiniones" target="_blank" rel="nofollow noreferrer">Leer opiniones en Bodas.net</a><a class="btn ghost" href="#top">Ver eventos</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" id="preguntas" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Preguntas</span><h2 id="faq-title">Antes de pedir presupuesto.</h2></div>
+      <div class="faq">
+        <details><summary>¿Los precios incluyen IVA?</summary><p>No. Todos los precios son sin IVA.</p></details>
+        <details><summary>¿Puede cambiar el precio por la distancia?</summary><p>Sí. El presupuesto final depende del municipio, la distancia, las horas y la logística del evento.</p></details>
+        <details><summary>¿Qué incluye el fotomatón?</summary><p>Personal de Pimpim, atrezzo variado, plantilla y logo personalizados, álbum digital, USB con todo el contenido y álbum físico de firmas.</p></details>
+        <details><summary>¿Qué diferencia hay entre fotomatón y videomatón?</summary><p>El videomatón añade videomensajes en HD, un making of y la opción de un formato temático, como confesionario, preguntas o retos.</p></details>
+        <details><summary>¿Con cuánta antelación pido un fondo personalizado?</summary><p>Se presupuestan según medidas y necesitan al menos 4 semanas de antelación.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="ct-title">
+    <div class="wrap contact">
+      <div style="display:grid;gap:18px">
+        <h2 id="ct-title">Cuéntanos fecha, lugar y servicio.</h2>
+        <p style="color:var(--crema-2)">Lo más rápido es WhatsApp. Si lo prefieres, deja tus datos y te mandamos el presupuesto.</p>
+        <span class="phone">+34 684 768 462</span>
+        <div><a class="btn primary" href="https://wa.me/34684768462?text=Hola%2C%20Pimpim.%20Quiero%20presupuesto.%20Fecha%3A%20%C2%B7%20Lugar%3A%20%C2%B7%20Servicio%3A%20%C2%B7%20Horas%3A%20" target="_blank" rel="noreferrer">Escríbenos por WhatsApp</a></div>
+        <div class="links"><span>Instagram: @pimpimfotomatones</span><span>TikTok: @pimpim.fotomatones</span></div>
+      </div>
+      <form id="form" novalidate>
+        <div class="row2"><label for="f-name">Nombre<input id="f-name" name="name" autocomplete="name" placeholder="Tu nombre"></label><label for="f-tel">Teléfono<input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
+        <div class="row2"><label for="f-date">Fecha del evento<input id="f-date" name="date" type="date" aria-describedby="f-date-help"><small id="f-date-help">Si aún no tenéis fecha, pon el mes en «Algo más».</small></label><label for="f-town">Municipio<input id="f-town" name="town" placeholder="Ej.: Alcalá de Henares"></label></div>
+        <label for="f-svc">Servicio<select id="f-svc" name="svc"><option>Fotomatón</option><option>Videomatón</option><option>Fotomatón espejo</option><option>Plataforma 360</option><option>Fotomatón + 360</option><option>Fotomatón espejo + 360</option><option>Aún no lo sé</option></select></label>
+        <label for="f-msg">Algo más<textarea id="f-msg" name="msg" rows="3" placeholder="Horas, extras, número de invitados…"></textarea></label>
+        <div class="form-foot"><button class="btn primary" type="submit">Pide presupuesto</button><small>Prototipo: no se envía nada.</small></div>
+        <div class="countdown" id="countdown" aria-hidden="true"><div><svg class="eyes" viewBox="-300 -120 600 240"><g class="look" transform="translate(0 -38)"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z"/></g></svg><div class="n" id="cd-n">3</div></div></div>
+        <div class="flash" id="flash"></div>
+        <div class="receipt" role="status" aria-live="polite">
+          <div class="strip"><div class="frame"><svg class="eyes" viewBox="-300 -120 600 240" aria-hidden="true"><g class="look" transform="translate(0 -20)"><path d="M-45.0 0.0 L-45.4 36.1 L-46.7 50.9 L-48.9 61.9 L-51.9 70.7 L-55.9 78.0 L-60.9 84.1 L-67.0 89.1 L-74.3 93.1 L-83.1 96.1 L-94.1 98.3 L-108.9 99.6 L-145.0 100.0 L-181.1 99.6 L-195.9 98.3 L-206.9 96.1 L-215.7 93.1 L-223.0 89.1 L-229.1 84.1 L-234.1 78.0 L-238.1 70.7 L-241.1 61.9 L-243.3 50.9 L-244.6 36.1 L-245.0 0.0 L-244.6 -36.1 L-243.3 -50.9 L-241.1 -61.9 L-238.1 -70.7 L-234.1 -78.0 L-229.1 -84.1 L-223.0 -89.1 L-215.7 -93.1 L-206.9 -96.1 L-195.9 -98.3 L-181.1 -99.6 L-145.0 -100.0 L-108.9 -99.6 L-94.1 -98.3 L-83.1 -96.1 L-74.3 -93.1 L-67.0 -89.1 L-60.9 -84.1 L-55.9 -78.0 L-51.9 -70.7 L-48.9 -61.9 L-46.7 -50.9 L-45.4 -36.1 Z"/><path d="M245.0 0.0 L244.6 36.1 L243.3 50.9 L241.1 61.9 L238.1 70.7 L234.1 78.0 L229.1 84.1 L223.0 89.1 L215.7 93.1 L206.9 96.1 L195.9 98.3 L181.1 99.6 L145.0 100.0 L108.9 99.6 L94.1 98.3 L83.1 96.1 L74.3 93.1 L67.0 89.1 L60.9 84.1 L55.9 78.0 L51.9 70.7 L48.9 61.9 L46.7 50.9 L45.4 36.1 L45.0 0.0 L45.4 -36.1 L46.7 -50.9 L48.9 -61.9 L51.9 -70.7 L55.9 -78.0 L60.9 -84.1 L67.0 -89.1 L74.3 -93.1 L83.1 -96.1 L94.1 -98.3 L108.9 -99.6 L145.0 -100.0 L181.1 -99.6 L195.9 -98.3 L206.9 -96.1 L215.7 -93.1 L223.0 -89.1 L229.1 -84.1 L234.1 -78.0 L238.1 -70.7 L241.1 -61.9 L243.3 -50.9 L244.6 -36.1 Z"/></g></svg></div><div class="foot"><h3>¡Recibido!</h3><span class="p" id="rc-svc" style="flex-direction:column;align-items:center;gap:2px"><span>Servicio</span><strong>Fotomatón</strong></span></div></div>
+          <p>Te escribimos por WhatsApp con el presupuesto.</p>
+          <button class="btn ghost" type="button" id="again">Pedir otro presupuesto</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="brand"><svg class="wm" viewBox="0 0 3442 876" aria-hidden="true" focusable="false"><path class="b" d="M0 876 L114 876 L114 426 L0 426 Z M523 426 L523 381 L521 353 L518 330 L514 310 L509 291 L503 275 L496 259 L488 245 L478 232 L468 221 L456 210 L443 201 L429 193 L413 185 L396 179 L378 174 L358 171 L334 168 L307 166 L262 166 L216 166 L189 168 L166 171 L145 174 L127 179 L110 185 L94 193 L80 201 L67 210 L56 221 L45 232 L36 245 L27 259 L20 275 L14 291 L9 310 L5 330 L2 353 L1 381 L0 426 L1 470 L2 498 L5 521 L9 541 L14 560 L20 576 L27 592 L36 606 L45 619 L56 630 L67 641 L80 650 L94 658 L110 666 L127 672 L145 677 L166 681 L189 683 L216 685 L262 686 L307 685 L334 683 L358 681 L378 677 L396 672 L413 666 L429 658 L443 650 L456 641 L468 630 L478 619 L488 606 L496 592 L503 576 L509 560 L514 541 L518 521 L521 498 L523 470 L523 426 L523 426 Z M409 426 L409 455 L408 473 L406 488 L404 502 L401 514 L398 525 L394 535 L389 544 L384 553 L378 560 L371 567 L364 573 L356 579 L347 583 L338 587 L327 591 L316 593 L303 595 L287 596 L262 597 L236 596 L221 595 L207 593 L196 591 L185 587 L176 583 L167 579 L159 573 L152 567 L145 560 L139 553 L134 544 L129 535 L125 525 L122 514 L119 502 L117 488 L115 473 L114 455 L114 426 L114 396 L115 378 L117 363 L119 349 L122 337 L125 326 L129 316 L134 307 L139 299 L145 291 L152 284 L159 278 L167 272 L176 268 L185 264 L196 260 L207 258 L221 256 L236 255 L262 255 L287 255 L303 256 L316 258 L327 260 L338 264 L347 268 L356 272 L364 278 L371 284 L378 291 L384 299 L389 307 L394 316 L398 326 L401 337 L404 349 L406 363 L408 378 L409 396 L409 426 L409 426 Z M596 676 L710 676 L710 176 L596 176 Z M803 676 L917 676 L917 176 L803 176 Z M1182 676 L1296 676 L1296 447 L1182 447 Z M1561 676 L1675 676 L1675 447 L1561 447 Z M1296 447 L1295 395 L1293 363 L1290 336 L1286 313 L1280 292 L1273 272 L1264 255 L1255 239 L1244 225 L1231 213 L1218 202 L1202 192 L1186 184 L1167 177 L1147 172 L1123 168 L1095 166 L1050 166 L1004 166 L976 168 L953 172 L932 177 L914 184 L897 192 L882 202 L868 213 L856 225 L845 239 L835 255 L827 272 L820 292 L814 313 L809 336 L806 363 L804 395 L803 447 L917 425 L918 400 L920 380 L922 363 L924 348 L928 334 L932 322 L937 310 L942 300 L949 291 L956 283 L964 276 L972 270 L981 265 L992 261 L1004 258 L1017 256 L1034 255 L1065 255 L1082 256 L1096 258 L1107 261 L1118 265 L1127 270 L1136 276 L1144 283 L1151 291 L1157 300 L1162 310 L1167 322 L1172 334 L1175 348 L1178 363 L1180 380 L1181 400 L1182 425 L1182 447 Z M1675 447 L1674 395 L1672 363 L1669 336 L1664 313 L1658 292 L1651 272 L1643 255 L1633 239 L1622 225 L1610 213 L1596 202 L1581 192 L1564 184 L1546 177 L1525 172 L1502 168 L1474 166 L1428 166 L1383 166 L1355 168 L1331 172 L1311 177 L1292 184 L1276 192 L1260 202 L1247 213 L1234 225 L1223 239 L1214 255 L1205 272 L1198 292 L1192 313 L1188 336 L1185 363 L1183 395 L1182 447 L1296 425 L1297 400 L1298 380 L1300 363 L1303 348 L1306 334 L1311 322 L1316 310 L1321 300 L1327 291 L1334 283 L1342 276 L1351 270 L1360 265 L1371 261 L1382 258 L1396 256 L1413 255 L1444 255 L1461 256 L1474 258 L1486 261 L1497 265 L1506 270 L1514 276 L1522 283 L1529 291 L1536 300 L1541 310 L1546 322 L1550 334 L1554 348 L1556 363 L1558 380 L1560 400 L1561 425 L1561 447 Z M1768 876 L1882 876 L1882 426 L1768 426 Z M2291 426 L2290 381 L2289 353 L2286 330 L2282 310 L2277 291 L2271 275 L2264 259 L2255 245 L2246 232 L2235 221 L2223 210 L2211 201 L2196 193 L2181 185 L2164 179 L2146 174 L2125 171 L2102 168 L2074 166 L2029 166 L1984 166 L1956 168 L1933 171 L1913 174 L1894 179 L1877 185 L1862 193 L1848 201 L1835 210 L1823 221 L1813 232 L1803 245 L1795 259 L1788 275 L1782 291 L1776 310 L1773 330 L1770 353 L1768 381 L1768 426 L1768 470 L1770 498 L1773 521 L1776 541 L1782 560 L1788 576 L1795 592 L1803 606 L1813 619 L1823 630 L1835 641 L1848 650 L1862 658 L1877 666 L1894 672 L1913 677 L1933 681 L1956 683 L1984 685 L2029 686 L2074 685 L2102 683 L2125 681 L2146 677 L2164 672 L2181 666 L2196 658 L2211 650 L2223 641 L2235 630 L2246 619 L2255 606 L2264 592 L2271 576 L2277 560 L2282 541 L2286 521 L2289 498 L2290 470 L2291 426 L2291 426 Z M2177 426 L2176 455 L2176 473 L2174 488 L2172 502 L2169 514 L2166 525 L2161 535 L2157 544 L2151 553 L2145 560 L2139 567 L2132 573 L2124 579 L2115 583 L2105 587 L2095 591 L2083 593 L2070 595 L2055 596 L2029 597 L2004 596 L1988 595 L1975 593 L1964 591 L1953 587 L1944 583 L1935 579 L1927 573 L1920 567 L1913 560 L1907 553 L1902 544 L1897 535 L1893 525 L1889 514 L1887 502 L1884 488 L1883 473 L1882 455 L1882 426 L1882 396 L1883 378 L1884 363 L1887 349 L1889 337 L1893 326 L1897 316 L1902 307 L1907 299 L1913 291 L1920 284 L1927 278 L1935 272 L1944 268 L1953 264 L1964 260 L1975 258 L1988 256 L2004 255 L2029 255 L2055 255 L2070 256 L2083 258 L2095 260 L2105 264 L2115 268 L2124 272 L2132 278 L2139 284 L2145 291 L2151 299 L2157 307 L2161 316 L2166 326 L2169 337 L2172 349 L2174 363 L2176 378 L2176 396 L2177 426 L2177 426 Z M2364 676 L2478 676 L2478 176 L2364 176 Z M2571 676 L2685 676 L2685 176 L2571 176 Z M2950 676 L3064 676 L3064 447 L2950 447 Z M3328 676 L3442 676 L3442 447 L3328 447 Z M3064 447 L3063 395 L3061 363 L3058 336 L3053 313 L3047 292 L3040 272 L3032 255 L3022 239 L3011 225 L2999 213 L2985 202 L2970 192 L2953 184 L2935 177 L2914 172 L2891 168 L2863 166 L2817 166 L2772 166 L2744 168 L2720 172 L2700 177 L2681 184 L2665 192 L2649 202 L2636 213 L2623 225 L2612 239 L2603 255 L2594 272 L2587 292 L2581 313 L2577 336 L2574 363 L2572 395 L2571 447 L2685 425 L2686 400 L2687 380 L2689 363 L2692 348 L2695 334 L2700 322 L2705 310 L2710 300 L2716 291 L2723 283 L2731 276 L2740 270 L2749 265 L2760 261 L2771 258 L2785 256 L2802 255 L2833 255 L2850 256 L2863 258 L2875 261 L2886 265 L2895 270 L2903 276 L2911 283 L2918 291 L2925 300 L2930 310 L2935 322 L2939 334 L2943 348 L2945 363 L2947 380 L2949 400 L2950 425 L2950 447 Z M3442 447 L3442 395 L3440 363 L3436 336 L3432 313 L3426 292 L3419 272 L3411 255 L3401 239 L3390 225 L3377 213 L3364 202 L3349 192 L3332 184 L3313 177 L3293 172 L3270 168 L3242 166 L3196 166 L3150 166 L3122 168 L3099 172 L3078 177 L3060 184 L3043 192 L3028 202 L3014 213 L3002 225 L2991 239 L2981 255 L2973 272 L2966 292 L2960 313 L2955 336 L2952 363 L2950 395 L2950 447 L3064 425 L3064 400 L3066 380 L3068 363 L3071 348 L3074 334 L3078 322 L3083 310 L3089 300 L3095 291 L3102 283 L3110 276 L3118 270 L3128 265 L3138 261 L3150 258 L3163 256 L3181 255 L3211 255 L3228 256 L3242 258 L3254 261 L3264 265 L3274 270 L3282 276 L3290 283 L3297 291 L3303 300 L3309 310 L3314 322 L3318 334 L3321 348 L3324 363 L3326 380 L3327 400 L3328 425 L3328 447 Z"/><path class="d1" d="M717 64 L716 35 L714 24 L711 16 L707 10 L701 6 L693 2 L681 1 L653 0 L625 1 L614 2 L606 6 L600 10 L595 16 L592 24 L590 35 L590 64 L590 92 L592 103 L595 111 L600 117 L606 121 L614 125 L625 126 L653 127 L681 126 L693 125 L701 121 L707 117 L711 111 L714 103 L716 92 L717 64 L717 64 Z"/><path class="d2" d="M2485 64 L2484 35 L2482 24 L2479 16 L2474 10 L2468 6 L2460 2 L2449 1 L2421 0 L2393 1 L2382 2 L2374 6 L2368 10 L2363 16 L2360 24 L2358 35 L2357 64 L2358 92 L2360 103 L2363 111 L2368 117 L2374 121 L2382 125 L2393 126 L2421 127 L2449 126 L2460 125 L2468 121 L2474 117 L2479 111 L2482 103 L2484 92 L2485 64 L2485 64 Z"/></svg></span>
+    <ul><li>Madrid · Guadalajara</li><li>+34 684 768 462</li><li><a href="#top">Privacidad</a></li></ul>
+  </div>
+</footer>
+
+<a class="btn primary wa-float" href="https://wa.me/34684768462?text=Hola%2C%20Pimpim.%20Quiero%20presupuesto." target="_blank" rel="noreferrer">WhatsApp</a>
+
+<script>
+(() => {
+  document.documentElement.classList.add("js");
+  const reduce = true; // E: casi sin animación, como si el sistema pidiera movimiento reducido
+  const blink = el => { if (reduce || !el) return; el.classList.remove("blink"); void el.getBoundingClientRect(); el.classList.add("blink"); setTimeout(() => el.classList.remove("blink"), 320); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const heroEyes = document.getElementById("hero-eyes"), heroLook = heroEyes.querySelector(".look");
+
+  // 1 · Intro: aparece el wordmark; los puntos de las i se despegan, crecen, parpadean, miran y bajan a su sitio en la Home.
+  const intro = document.getElementById("intro");
+  let introRunning = false, cancelled = false, anims = [], eyesEls = [];
+  const finishIntro = () => {
+    cancelled = true;
+    anims.forEach(a => { try { a.cancel(); } catch (e) {} }); anims = [];
+    eyesEls.forEach(e => e.remove()); eyesEls = [];
+    intro.hidden = true; introRunning = false;
+    document.documentElement.classList.remove("intro-on");
+    try { sessionStorage.setItem("pp-intro", "1"); } catch (e) {}
+    setTimeout(() => blink(heroEyes), 200);
+  };
+  const anim = (el, kf, opt) => { const a = el.animate(kf, Object.assign({ fill: "forwards", easing: "cubic-bezier(.2,.9,.25,1)" }, opt)); anims.push(a); return a.finished; };
+  async function runIntro() {
+    if (reduce || introRunning) return;
+    introRunning = true; cancelled = false; window.scrollTo(0, 0);
+    document.documentElement.classList.add("intro-on");
+    intro.hidden = false;
+    const wm = intro.querySelector(".wm"), body = wm.querySelector(".b"), d = [wm.querySelector(".d1"), wm.querySelector(".d2")];
+    d.forEach(x => x.style.opacity = 1);
+    try {
+      await anim(wm, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 450 });
+      await sleep(250); if (cancelled) return;
+      const rs = d.map(x => x.getBoundingClientRect());
+      eyesEls = rs.map(r => { const i = document.createElement("i"); i.className = "ieye"; i.innerHTML = "<b></b>"; Object.assign(i.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }); document.body.appendChild(i); return i; });
+      d.forEach(x => x.style.opacity = 0);
+      const S = Math.min(innerWidth * 0.16, 140), gap = S * 0.9, cx = innerWidth / 2, cy = innerHeight / 2;
+      const to = [cx - gap / 2 - S, cx + gap / 2];
+      const mid = eyesEls.map((e, k) => `translate(${to[k] - rs[k].left}px, ${cy - S / 2 - rs[k].top}px) scale(${S / rs[k].width})`);
+      anim(body, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(24px)" }], { duration: 500 });
+      await Promise.all(eyesEls.map((e, k) => anim(e, [{ transform: "none" }, { transform: mid[k] }], { duration: 650, delay: k * 80 })));
+      const inner = eyesEls.map(e => e.querySelector("b"));
+      await Promise.all(inner.map(b => anim(b, [{ transform: "scaleY(1)" }, { transform: "scaleY(.08)", offset: .45 }, { transform: "scaleY(1)" }], { duration: 280, fill: "none" })));
+      await Promise.all(inner.map(b => anim(b, [{ transform: "none" }, { transform: "translateX(-22%)", offset: .3 }, { transform: "translateX(-22%)", offset: .5 }, { transform: "translateX(22%)", offset: .75 }, { transform: "none" }], { duration: 850, fill: "none" })));
+      if (cancelled) return;
+      const hp = [...heroEyes.querySelectorAll("path")].map(x => x.getBoundingClientRect());
+      anim(intro, [{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 250 });
+      await Promise.all(eyesEls.map((e, k) => anim(e, [{ transform: mid[k] }, { transform: `translate(${hp[k].left - rs[k].left}px, ${hp[k].top - rs[k].top}px) scale(${hp[k].width / rs[k].width})` }], { duration: 700 })));
+    } catch (e) {}
+    if (!cancelled) finishIntro();
+  }
+  intro.addEventListener("click", finishIntro);
+  document.addEventListener("keydown", e => { if (introRunning && ["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); finishIntro(); } });
+  document.getElementById("replay-intro").addEventListener("click", () => { intro.querySelector(".wm").getAnimations().forEach(a => a.cancel()); intro.style.opacity = ""; runIntro(); });
+  let seen = false; try { seen = sessionStorage.getItem("pp-intro") === "1"; } catch (e) {}
+  if (!seen && !reduce) runIntro(); else setTimeout(() => blink(heroEyes), 600);
+
+  // 2 · Ojos del hero: siguen al puntero; si no hay puntero, miran alrededor de vez en cuando. Solo con el hero a la vista.
+  const hero = document.querySelector(".hero");
+  let heroVisible = true, lastPointer = 0;
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }, { threshold: .2 }).observe(hero);
+  if (!reduce) {
+    hero.addEventListener("pointermove", e => {
+      lastPointer = Date.now();
+      const r = heroEyes.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); const dd = Math.hypot(dx, dy) || 1, m = Math.min(1, dd / 260);
+      heroLook.setAttribute("transform", `translate(${(dx / dd * 46 * m).toFixed(1)} ${(dy / dd * 30 * m).toFixed(1)})`);
+    });
+    hero.addEventListener("pointerleave", () => heroLook.removeAttribute("transform"));
+    const glances = ["translate(-46 0)", "translate(46 -10)", "translate(0 26)", ""];
+    let g = 0;
+    setInterval(() => {
+      if (!heroVisible || introRunning || document.hidden || Date.now() - lastPointer < 3000) return;
+      heroLook.setAttribute("transform", glances[g++ % glances.length]);
+      if (g % 2 === 0) setTimeout(() => blink(heroEyes), 400);
+    }, 2600);
+  }
+  const headWm = document.querySelector(".site-head .wm"), cta = document.getElementById("head-cta");
+  if (cta) cta.addEventListener("pointerenter", () => blink(headWm));
+
+  // 3 · Tiras: salen despacio de la ranura, una tras otra. Cada fotograma se «dispara» (flash y pose) cuando asoma.
+  //     Cada tira sale de su propia ranura, una detrás de otra.
+  //     Al terminar, una tira guiña un ojo. Al pasar el puntero por una tira, su primer fotograma guiña.
+  const printer = document.getElementById("printer"), msg = document.getElementById("print-msg");
+  const DUR = 1800, GAP = 900;
+  const setPose = f => {
+    const look = f.querySelector(".look"), el = f.querySelector(".el"), er = f.querySelector(".er");
+    if (f.dataset.pose) look.setAttribute("transform", f.dataset.pose);
+    if (f.dataset.state === "shut") { el.style.transform = er.style.transform = "scaleY(.1)"; }
+    if (f.dataset.state === "wink") { el.style.transform = "scaleY(.1)"; }
+  };
+  const wink = f => { if (reduce || !f) return; const el = f.querySelector(".el"); if (!el) return; const prev = el.style.transform; el.style.transform = "scaleY(.1)"; setTimeout(() => { el.style.transform = prev; }, 380); };
+  const panels = [...printer.querySelectorAll('[role="tabpanel"]')], tabBtns = [...printer.querySelectorAll('[role="tab"]')];
+  const appearOne = [0.95, 0.69, 0.42];
+  let timers = [];
+  const printOne = p => {
+    timers.forEach(clearTimeout); timers = [];
+    const s = p.querySelector(".strip");
+    p.classList.remove("printed"); void s.offsetWidth; p.classList.add("printed");
+    if (reduce) { msg.textContent = "Tira lista"; return; }
+    printer.classList.add("printing"); printer.classList.remove("done-print"); msg.textContent = "Imprimiendo tu tira…";
+    s.querySelectorAll(".frame").forEach((f, i) => timers.push(setTimeout(() => { f.classList.remove("shot"); void f.offsetWidth; f.classList.add("shot"); }, DUR * appearOne[i])));
+    timers.push(setTimeout(() => { printer.classList.remove("printing"); printer.classList.add("done-print"); msg.textContent = "Tira lista"; }, DUR + 150));
+  };
+  const select = (k, focus) => {
+    tabBtns.forEach((b, i) => { b.setAttribute("aria-selected", i === k); b.tabIndex = i === k ? 0 : -1; });
+    panels.forEach((p, i) => { p.hidden = i !== k; });
+    if (focus) tabBtns[k].focus();
+    printOne(panels[k]);
+  };
+  tabBtns.forEach((b, i) => {
+    b.addEventListener("click", () => select(i));
+    b.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); select((i + d + tabBtns.length) % tabBtns.length, true); } });
+  });
+  panels.forEach((p, i) => { p.hidden = i !== 0; }); tabBtns.forEach((b, i) => { b.tabIndex = i === 0 ? 0 : -1; });
+  if (reduce || !("IntersectionObserver" in window)) select(0);
+  else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { select(0); io.disconnect(); } }, { threshold: 0.35 }); io.observe(printer); }
+  const tp = document.getElementById("toggle-props");
+  tp.addEventListener("click", () => { const on = document.body.classList.toggle("props"); tp.setAttribute("aria-pressed", on); tp.textContent = "Atrezzo en las tiras: " + (on ? "sí" : "no"); });
+
+  // 4 · Cuenta atrás: solo al enviar. En la web real, el envío ocurre a la vez, no después.
+  const form = document.getElementById("form"), cd = document.getElementById("countdown"), n = document.getElementById("cd-n"), fl = document.getElementById("flash");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    document.querySelector("#rc-svc strong").textContent = document.getElementById("f-svc").value;
+    const done = () => { form.classList.add("done"); form.querySelector("#again").focus(); };
+    if (reduce) { done(); return; }
+    cd.classList.add("on"); let k = 3; n.textContent = k;
+    const t = setInterval(() => { k--; if (k > 0) { n.textContent = k; return; } clearInterval(t); cd.classList.remove("on"); fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on"); done(); }, 600);
+  });
+  document.getElementById("again").addEventListener("click", () => form.classList.remove("done"));
+})();
+</script>
+<!--BODY-END-->
+</body>
+</html>
