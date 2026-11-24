@@ -242,3 +242,79 @@ Potential later use: keyword, SERP, competitor, and local-search research when d
 **Source:** <https://www.anthropic.com/news/claude-design-anthropic-labs>
 
 Use for early composition, visual alternatives, and annotated design exploration. An artifact remains provisional until the user approves it and the resulting decision is recorded in the brandbook or future design-system documentation.
+
+## Upload-Post and OpenShorts
+
+**Added:** 2026-11-23, from a LinkedIn post by the founders shared by the user.  
+**Sources:** <https://www.upload-post.com/> and <https://github.com/mutonby/openshorts>  
+**Status:** `Rejected` for now. Reviewed on 2026-11-22 from public documentation; neither tool was installed, connected or run. The Upload-Post pricing page returned HTTP 503, so its paid tiers were not confirmed.
+
+- **Upload-Post** is an API and MCP server that publishes and schedules one post on several networks at once (TikTok, Instagram, YouTube, Facebook, LinkedIn, X, Threads, Pinterest and others). Its free plan allows 10 uploads per month and 2 profiles.
+- **OpenShorts** (MIT core) turns long videos into vertical 9:16 clips with AI moment detection, face tracking and subtitles. Self-hosting needs Docker, 8 GB+ RAM and a Google Gemini key; dubbing needs ElevenLabs. A hosted version starts at $12/month. It can publish through Upload-Post.
+
+### Why it is rejected now
+
+- **OpenShorts:** Pimpim's video is already short and vertical (videomatón, Plataforma 360, event clips). There is no long-form source to cut, so the core feature does not apply.
+- **Upload-Post:** manual publishing is already covered for free by Meta Business Suite (Instagram and Facebook) and TikTok's own scheduler. Support for Google Business Profile, the most useful channel for a local business, was not confirmed.
+- Current priorities are the website, SEO and conversion tracking, not social-publishing automation.
+
+### Revisit when
+
+- Pimpim publishes several reels a week on two or more networks and wants an automated "content capsule" flow (see `AGENTS.md`). Then test Upload-Post's free plan with a single flow, such as one event clip to Instagram, TikTok and YouTube Shorts.
+- Pimpim starts producing long-form video, such as setup vlogs or couple interviews. Then reconsider OpenShorts.
+
+### Constraints if revisited
+
+- Upload-Post receives OAuth access to Pimpim's social accounts. Review its privacy policy, GDPR terms and data location before connecting any account.
+- Automating publication does not remove the need for consent from guests and couples whose faces appear in the content.
+
+## Refero style references (DESIGN.md files)
+
+**Added:** 2026-11-23, from `DESIGNS MD.rar`, shared by the user. The archive holds 1,342 files describing public sites: tokens, do's and don'ts, imagery and prompt guidance.  
+**Status:** `Reference` for the v4 home tests. The files stay outside the repository; nothing from them is copied as-is. The brandbook still overrides them (A3.1 wordmark, Noche azul, Schibsted Grotesk).
+
+**Why it was reviewed:** the user found the v3 prototype "muy artificial, muy IA". The goal is a home that does not look made by Claude or another AI, and real Pimpim photos are now allowed in tests (BRANDBOOK §14, reopened 2026-11-23).
+
+### Shortlist: what to take
+
+| Reference | What to take | What not to take |
+|---|---|---|
+| Roberta's Pizza | A local business that looks local. Framed candid photos as a collage, one loud colour, condensed display type, zine-style icons. | Its red and its pizza-shop tone. |
+| TOMO | Flat zine collage with taped photos. No shadows, no gradients, square corners, one accent. | Its editorial subject matter. |
+| DICE | A black gig-poster layout where the only colour comes from the event photos. Fits Noche azul and flash light. | The ticketing UI. |
+| Partiful | A party product built on candid, grainy photos, black CTAs and slightly tilted cards. | Its gradients and app chrome. |
+| AXEL ARIGATO | A contact-sheet grid of documentary photos, square edges and an almost invisible UI. | The fashion-luxury distance. |
+
+### Use with caution
+
+Portrait, SquadEasy, Cosmos, Buymeacoffee, Little Amps, Monte, Cup of Couple and Telescope have useful details. They also lean towards the look the user rejected: cream backgrounds, serif plus terracotta, soft cards, SaaS-style polaroids. Daniela & Moe is kept only as a wedding counterpoint.
+
+### Gaps and principle
+
+- No file in the catalogue shows a dark, flash-lit, people-led site, which is closest to a real Pimpim night. That has to come from Pimpim's own photos.
+- Keep Pimpim's printed photo strip as the native object instead of importing the polaroid. The UI stays quiet and the real photos bring the life.
+
+## Motion and video repositories for Claude Code
+
+**Added:** 2026-11-24, from an X post by @guiitib listing eight motion and video projects for Claude Code, shared by the user.  
+**Status:** `Reference` for the future motion phase and for social or ad pieces. Repositories and READMEs were checked with the GitHub API on 2026-11-24; all four are MIT-licensed. None was installed or run.
+
+| Reference | What it is | Potential use for Pimpim |
+| --- | --- | --- |
+| [motion-prompt](https://github.com/showheyohtaki/motion-prompt) | A library of 240 named effects (motion graphics, camera moves, UI, landing-page effects, photo looks, art styles), each with a moving sample, a one-line meaning and an example request. Name lists exist in Spanish. [Gallery](https://showheyohtaki.github.io/motion-prompt/). | Shared vocabulary for asking for motion precisely: web animations (GSAP), reels and ads. The `lp`/`lp2` and `photo` packs are the most relevant. Usable by just reading the gallery, without installing anything. |
+| [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | Fifteen 10-second motion-design films, each made by Claude Opus 5.5 writing code (SVG, Canvas, WebGL, synthesised audio), with style notes, full prompts, source and a review rubric. [Showcase](https://vincentwei1021.github.io/mg-styles-15/). | Study how to brief and build code-made motion. Later, a starting point for animating the `pimpim` wordmark or short brand stings. Its prompt template and `rubric.md` review loop are the reusable parts. |
+| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | An agent skill that makes a 30-second launch film with its own score, then opens a browser editor where you click a frame to change only that point. README mainly in Chinese. | Possible tool for short ad or social pieces once the identity is locked. Real event footage remains the default for anything trust-related (`AGENTS.md`). |
+| [animate](https://github.com/cth9191/animate) | An agent skill for short single-file canvas animations: seven built-in styles or one matched from references, beat-mapped own music, real screenshots, several formats from one piece. | Lower priority. A possible "how it works" explainer (booking, the day of the event, the album and USB) if the website or ads need one. |
+
+### Rejected from the same post
+
+- **pixelfx** (pixel-art effects): does not fit the brand.
+- **vibe-knowledge-film** and **story-studio**: aimed at educational videos and narrated biographies; story-studio ends in Jianying (the Chinese CapCut).
+- **video-editor-skills**: requires paid DaVinci Resolve and, according to the post, does not allow commercial use.
+
+### Constraints
+
+- `../brand/BRANDBOOK.md` governs motion. Motion is not locked in the current phase; do not use these films or styles to define it ahead of time.
+- motion-prompt, huashu-motion and animate install with `npx skills add`. They are agent capabilities, not website dependencies. Read the skill before any installation, install for this project only, and only after a separate decision.
+- The mg-styles-15 route needs Node, Chrome and ffmpeg (Blender for 3D). Keep renders and temporary frames out of the repository.
+- Generated pieces must not imply that synthetic people or venues are real Pimpim clients or events.
