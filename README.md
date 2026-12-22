@@ -102,7 +102,7 @@ Cuando exista `window.dataLayer`, `script.js` enviará esos eventos ahí sin cam
 
 ## Preview en GitHub Pages
 
-El workflow `.github/workflows/pages.yml` publica una versión estática rápida para revisión interna cada vez que se sube `main`.
+El workflow `.github/workflows/pages.yml` publica una versión estática rápida para revisión interna. Solo se ejecuta a mano, desde la pestaña Actions de GitHub: subir o fusionar cambios en `main` no publica nada. `vercel.json` también desactiva los despliegues automáticos de `main` en Vercel.
 El sitio público se sirve desde la rama `gh-pages`, carpeta `/ (root)`.
 
 Antes de publicar se ejecutan `npm run validate:site` y `npm run validate:html`; si alguna falla, no se publica. El workflow `.github/workflows/validate.yml` lanza las mismas validaciones en cada pull request contra `main`.
