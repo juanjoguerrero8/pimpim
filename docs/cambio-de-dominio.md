@@ -38,7 +38,7 @@ Las redirecciones son 301 (permanentes) y conservan los parámetros de campaña,
 2. En Cloudflare, abrir **Workers & Pages**, el proyecto y **Custom domains**, y añadir `www.pimpimfotomatones.com`. Hay que hacerlo desde ahí: apuntar el DNS a mano sin añadir antes el dominio al proyecto da un error 522.
 3. Revisar el cambio de DNS que propone Cloudflare: solo debe cambiar el registro de `www`. No tocar los registros de correo (MX, SPF, DKIM, DMARC).
 4. Esperar a que el dominio aparezca como activo y con certificado.
-5. Comprobar que el dominio sin `www` lleva a `https://www.pimpimfotomatones.com/`. `_redirects` no puede hacerlo; si falta, se crea una regla de redirección en Cloudflare.
+5. Comprobar que el dominio sin `www` lleva a `https://www.pimpimfotomatones.com/`. En la revisión del 22/12/2026 no respondía. `_redirects` no puede resolverlo: hacen falta un registro DNS con proxy para el dominio sin `www` y una [regla de redirección](https://developers.cloudflare.com/rules/url-forwarding/) en Cloudflare.
 6. Ejecutar la comprobación contra el dominio.
 7. Probar en un móvil la portada, el menú, WhatsApp y el envío del formulario.
 8. Enviar `https://www.pimpimfotomatones.com/sitemap.xml` en Search Console. No hace falta la herramienta de cambio de dirección, porque el dominio es el mismo.
