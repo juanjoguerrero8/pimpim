@@ -1,14 +1,146 @@
 (function () {
     const GA4_MEASUREMENT_ID = 'G-8YWVZ3VPJ2';
-    window.dataLayer = window.dataLayer || [];
+    const CONSENT_STORAGE_KEY = 'pimpim_analytics_consent_v1';
+    const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+    const analyticsConfigured = GA4_MEASUREMENT_ID !== 'G-XXXXXXXXXX';
+    let analyticsAllowed = false;
+    let analyticsLoaded = false;
+
     function gtag() { window.dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', GA4_MEASUREMENT_ID, { send_page_view: true });
-    if (GA4_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
+
+    const readConsent = () => {
+        try {
+            const stored = JSON.parse(window.localStorage.getItem(CONSENT_STORAGE_KEY));
+            const age = Date.now() - stored.savedAt;
+            const isValid = typeof stored.analytics === 'boolean' && age >= 0 && age < CONSENT_MAX_AGE_MS;
+            return isValid ? stored.analytics : null;
+        } catch (error) {
+            return null;
+        }
+    };
+
+    const saveConsent = (analytics) => {
+        try {
+            window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify({ analytics, savedAt: Date.now() }));
+        } catch (error) {
+            // Without storage the choice only lasts for this page, and the banner is shown again on the next one.
+        }
+    };
+
+    const deleteAnalyticsCookies = () => {
+        const hostParts = window.location.hostname.split('.');
+        const domains = hostParts.map((_, index) => hostParts.slice(index).join('.'));
+
+        document.cookie.split(';').forEach((cookie) => {
+            const name = cookie.split('=')[0].trim();
+
+            if (name !== '_ga' && !name.startsWith('_ga_')) {
+                return;
+            }
+
+            document.cookie = `${name}=; Max-Age=0; path=/`;
+            domains.forEach((domain) => {
+                document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`;
+            });
+        });
+    };
+
+    const applyConsent = (analytics) => {
+        analyticsAllowed = analytics && analyticsConfigured;
+        window['ga-disable-' + GA4_MEASUREMENT_ID] = !analyticsAllowed;
+
+        if (!analyticsAllowed) {
+            deleteAnalyticsCookies();
+            return;
+        }
+
+        if (analyticsLoaded) {
+            return;
+        }
+
+        analyticsLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+        });
+        gtag('js', new Date());
+        gtag('config', GA4_MEASUREMENT_ID, { send_page_view: true });
+
         const gaScript = document.createElement('script');
         gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_MEASUREMENT_ID;
         gaScript.async = true;
         document.head.appendChild(gaScript);
+    };
+
+    const setUpConsentBanner = () => {
+        const banner = document.createElement('section');
+        banner.className = 'consent-banner';
+        banner.setAttribute('aria-label', 'Aviso de cookies');
+        banner.tabIndex = -1;
+        banner.hidden = true;
+        banner.innerHTML = `
+            <p>¿Nos dejas usar cookies de Google Analytics para saber cómo se usa la web? Puedes cambiar de opinión en «Cookies», al pie de la página. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+            <div class="consent-actions">
+                <button class="button consent-button" type="button" data-consent="reject">Rechazar</button>
+                <button class="button consent-button" type="button" data-consent="accept">Aceptar</button>
+            </div>`;
+        document.body.prepend(banner);
+
+        let returnFocusTo = null;
+
+        const setBannerOpen = (isOpen) => {
+            banner.hidden = !isOpen;
+            document.body.classList.toggle('is-consent-open', isOpen);
+        };
+
+        banner.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-consent]');
+
+            if (!button) {
+                return;
+            }
+
+            const accepted = button.dataset.consent === 'accept';
+            saveConsent(accepted);
+            applyConsent(accepted);
+            setBannerOpen(false);
+
+            if (returnFocusTo) {
+                returnFocusTo.focus();
+                returnFocusTo = null;
+            }
+        });
+
+        const footerLinks = document.querySelector('.footer-links');
+
+        if (footerLinks) {
+            const settingsButton = document.createElement('button');
+            settingsButton.type = 'button';
+            settingsButton.className = 'consent-settings';
+            settingsButton.textContent = 'Cookies';
+            settingsButton.addEventListener('click', () => {
+                returnFocusTo = settingsButton;
+                setBannerOpen(true);
+                banner.focus();
+            });
+            footerLinks.append(settingsButton);
+        }
+
+        const storedConsent = readConsent();
+
+        if (storedConsent === null) {
+            deleteAnalyticsCookies();
+            setBannerOpen(true);
+        } else {
+            applyConsent(storedConsent);
+        }
+    };
+
+    if (analyticsConfigured) {
+        setUpConsentBanner();
     }
 
     const GA4_EVENT_MAP = {
@@ -251,11 +383,9 @@
 
         window.dispatchEvent(new CustomEvent("pimpim:track", { detail }));
 
-        if (Array.isArray(window.dataLayer)) {
+        if (analyticsAllowed) {
             window.dataLayer.push(detail);
-        }
 
-        if (GA4_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
             const mapping = GA4_EVENT_MAP[name];
             const [ga4Name, ga4Extras] = mapping || [name, {}];
             gtag('event', ga4Name, {
