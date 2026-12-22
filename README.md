@@ -39,7 +39,7 @@ Comandos disponibles:
 
 - `npm run serve`: servidor local en `http://127.0.0.1:4173/`.
 - `npm run build:css`: regenera `styles.min.css` desde `styles.css`.
-- `npm run validate:site`: revisa metadatos, JSON-LD, enlaces locales, `robots.txt` y `sitemap.xml`.
+- `npm run validate:site`: revisa metadatos, JSON-LD, enlaces locales, `robots.txt`, `sitemap.xml` y que las canonical coincidan con el sitemap (salvo `404.html`, `gracias.html` y `privacidad.html`, que deben quedar fuera).
 - `npm run validate:html`: valida HTML.
 - `npm run audit:lighthouse`: regenera CSS y ejecuta Lighthouse sobre la home local.
 - `npm run audit`: regenera CSS y ejecuta las validaciones rápidas.
