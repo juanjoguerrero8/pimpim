@@ -1,0 +1,19 @@
+# Redirecciones de la web anterior a la nueva (Cloudflare Pages).
+# Inventario y pasos del cambio: docs/cambio-de-dominio.md
+# Los destinos van sin .html porque Pages redirige /pagina.html a /pagina.
+# /opiniones no aparece: la ruta es la misma en las dos webs.
+
+/home /  301
+/home/ /  301
+/contactar /#presupuesto  301
+/contactar/ /#presupuesto  301
+/presupuesto /#presupuesto  301
+/presupuesto/ /#presupuesto  301
+/sobre-nosotros /quienes-somos  301
+/sobre-nosotros/ /quienes-somos  301
+/politica-privacidad /privacidad  301
+/politica-privacidad/ /privacidad  301
+/blog /  301
+/blog/ /  301
+/trabajos /eventos  301
+/trabajos/* /eventos  301
