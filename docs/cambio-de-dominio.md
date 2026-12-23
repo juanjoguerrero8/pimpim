@@ -24,6 +24,7 @@ Las redirecciones son 301 (permanentes) y conservan los parámetros de campaña,
 ## Antes del día del cambio
 
 - [ ] Fotos, vídeos y textos definitivos, incluida la política de privacidad.
+- [ ] Desactivar en Cloudflare Pages los [despliegues automáticos de producción](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) antes de corregir la compilación. Si no, cada cambio en `main` se desplegaría solo.
 - [ ] Configurar la compilación del proyecto en Cloudflare Pages (**Settings**, **Build**). Sin comando de compilación, el despliegue falla con `Output directory "public" not found`.
   - Comando de compilación:
 
