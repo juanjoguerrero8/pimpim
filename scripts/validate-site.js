@@ -9,6 +9,10 @@ const warnings = [];
 
 const existingFiles = new Set(fs.readdirSync(root));
 
+// Pages with noindex: they keep their canonical but must stay out of the sitemap.
+const sitemapExceptions = new Set(["404.html", "gracias.html", "privacidad.html"]);
+const canonicalPages = new Map();
+
 function read(file) {
   return fs.readFileSync(path.join(root, file), "utf8");
 }
@@ -27,6 +31,20 @@ for (const file of htmlFiles) {
   assert(/<meta\s+name="description"/i.test(text), `${file}: missing meta description`);
   assert(/<link\s+rel="canonical"/i.test(text), `${file}: missing canonical`);
   assert(/<h1\b/i.test(text), `${file}: missing h1`);
+
+  const canonicalTag = text.match(/<link\s+rel="canonical"[^>]*>/i);
+  if (canonicalTag) {
+    const canonical = canonicalTag[0].match(/\shref="([^"]+)"/i)?.[1];
+    assert(canonical, `${file}: canonical without href`);
+
+    if (canonical && !sitemapExceptions.has(file)) {
+      assert(
+        !canonicalPages.has(canonical),
+        `${file}: canonical ${canonical} already used by ${canonicalPages.get(canonical)}`
+      );
+      canonicalPages.set(canonical, file);
+    }
+  }
 
   if (/[�]|Ã.|Â.|â€/.test(text)) {
     warnings.push(`${file}: possible mojibake or suspicious replacement characters detected`);
@@ -69,6 +87,14 @@ if (existingFiles.has("sitemap.xml")) {
     const urls = parsed.urlset?.url || [];
     const urlList = Array.isArray(urls) ? urls : [urls];
     assert(urlList.length > 0, "sitemap.xml: no urls found");
+
+    const sitemapUrls = new Set(urlList.map((url) => url.loc));
+    for (const [canonical, file] of canonicalPages) {
+      assert(sitemapUrls.has(canonical), `${file}: canonical ${canonical} not found in sitemap.xml`);
+    }
+    for (const loc of sitemapUrls) {
+      assert(canonicalPages.has(loc), `sitemap.xml: ${loc} does not match the canonical of any indexable page`);
+    }
   } catch (error) {
     errors.push(`sitemap.xml: invalid XML: ${error.message}`);
   }
@@ -83,4 +109,4 @@ if (warnings.length > 0) {
   console.warn(warnings.join("\n"));
 }
 
-console.log(`Validated ${htmlFiles.length} HTML files, local links/assets, JSON-LD, robots and sitemap.`);
+console.log(`Validated ${htmlFiles.length} HTML files, local links/assets, JSON-LD, robots, sitemap and canonicals.`);
