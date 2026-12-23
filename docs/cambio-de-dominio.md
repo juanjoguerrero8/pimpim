@@ -24,8 +24,16 @@ Las redirecciones son 301 (permanentes) y conservan los parámetros de campaña,
 ## Antes del día del cambio
 
 - [ ] Fotos, vídeos y textos definitivos, incluida la política de privacidad.
-- [ ] El proyecto de Cloudflare Pages despliega sin errores desde la rama de producción.
-- [ ] El directorio de salida contiene solo la web: los `.html`, `assets/`, `styles.min.css`, `script.js`, `favicon.ico`, `robots.txt`, `sitemap.xml`, `_headers` y `_redirects`. Si se publica la raíz del repositorio, también quedan accesibles la documentación y los scripts.
+- [ ] Configurar la compilación del proyecto en Cloudflare Pages (**Settings**, **Build**). Sin comando de compilación, el despliegue falla con `Output directory "public" not found`.
+  - Comando de compilación:
+
+    ```bash
+    npm run build:css && mkdir -p public && cp -R *.html styles.min.css script.js favicon.ico robots.txt sitemap.xml _headers _redirects assets public/
+    ```
+
+  - Directorio de salida: `public`. Así se publica solo la web; con la raíz del repositorio también quedarían accesibles la documentación y los scripts.
+  - Si la web nueva cambia de estructura o de herramienta, revisar este comando.
+- [ ] Comprobar que el despliegue termina sin errores desde la rama de producción.
 - [ ] Decidir el formato de las URL. Cloudflare Pages redirige `/fotomaton.html` a `/fotomaton`, mientras que las canonical y el sitemap usan `.html`. Conviene que apunten a la dirección final, sin extensión.
 - [ ] Exportar de Google Search Console las páginas con clics o enlaces y añadir a `_redirects` las que falten en la tabla.
 - [ ] Ejecutar la comprobación de más abajo contra la dirección `*.pages.dev`.
